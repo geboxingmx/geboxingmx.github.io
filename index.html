@@ -6,6 +6,7 @@
 <meta name="description" content="Diseña tus guantes de box GEboxing: colores, peso, etiqueta y tu nombre o logo. Hechos a mano en México. Envío gratis a todo México.">
 <meta name="theme-color" content="#c8102e">
 <style>*,*::before,*::after{box-sizing:border-box}:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="pmcss">.pm-note{grid-column:1/-1;margin:6px 0 0;font-size:.8rem;color:var(--muted,#666);line-height:1.3}</style>
 <style id="garcss">.gar-note{border:2px solid #6b3fa0;border-radius:12px;padding:14px 16px;margin:0 0 14px;background:var(--panel,#f6f5f2)}.gar-note .gar-t{margin:0 0 6px;font-size:1.15rem;font-weight:800}.gar-note ul{margin:0;padding-left:1.1em;display:grid;gap:6px}.met-warn{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#5a3d00;border:1px solid #e0b64a;font-size:.9rem;line-height:1.35}</style>
 <style id="etacss">.eta-big{display:grid;gap:3px;margin:10px 0;padding:14px 16px;border-radius:12px;background:#1f7a45;color:#fff;text-align:left}.eta-big small{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.95}.eta-big b{font-family:"Barlow Condensed","Anton",Impact,sans-serif;font-size:1.75rem;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}.eta-big span{font-size:.82rem;opacity:.92}.fin-eta .eta-big{margin:0 0 4px}.fin-eta:not(.slow){padding:0;border:0;background:none}.bb-eta{display:block!important;font-size:.78rem!important;font-weight:800;color:#1f7a45;white-space:nowrap}.bb-eta.slow{color:#1f7a45}@media (max-width:780px){.bb-price{display:flex;flex-direction:column;line-height:1.1}}</style>
 <style id="capcss">.cap-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9995;width:min(520px,calc(100% - 32px));background:#1f7a45;color:#fff;border-radius:14px;padding:14px 40px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:.98rem;line-height:1.35;cursor:pointer;animation:capin .35s ease}.cap-toast[hidden]{display:none}.cap-toast span{position:absolute;right:14px;top:10px;font-size:1.3rem}@keyframes capin{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}#priceLines li.cap{color:#1f7a45;font-weight:800}#priceLines li>span:last-child{white-space:nowrap;padding-left:8px}</style>
@@ -1199,7 +1200,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 29 nov 2026 · 8:16 p. m.</p>
+<p class="ver" id="siteVer">Versión: 30 nov 2026 · 9:10 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1422,6 +1423,8 @@ const LABELS={blanca:{name:"Blanca",src:"data:image/jpeg;base64,/9j/4AAQSkZJRgAB
 for(const k in LABELS){const im=new Image();im.onload=()=>draw();im.src=LABELS[k].src;LABELS[k].img=im;}
 const CNAMES={"#3bb8a0":"Verde aguamarina","#14b1cf":"Azul turquesa","#9fcbea":"Azul pastel","#1f3fd6":"Azul rey","#13254f":"Azul marino","#5a2a84":"Morado","#f5c518":"Amarillo","#1e4d2f":"Verde oscuro","#78c043":"Verde manzana","#00843d":"Verde bandera","#ffffff":"Blanco","#ebe3d3":"Blanco perla","#111111":"Negro","#f6b8cc":"Rosa pastel","#ee5fa1":"Rosa","#c8102e":"Rojo","#4a4b4f":"Gris oscuro","#4a2c1d":"Café oscuro","#b98d64":"Café claro (algodón)"};
 const METALS2=["#c9a227|m","#b9bdc3|m","#2a5db0|m","#b0142a|m","#d4579a|m","#6a2fc9|m"];
+/* metálicos demasiado gruesos para moldear el puño → no se ofrecen en esa zona (se cambian a su color base) */
+const PUNO_NO={"#2a5db0|m":"#1f3fd6","#6a2fc9|m":"#5a2a84"};
 const FLOATER=["#f4f2ee|f","#ebe3d3|fp","#f1ede4|p","#151515|f","#4a4b4f|fm"];
 /* charol (piel brillante) con textura de cocodrilo */
 const CROC=["#101010|c"];
@@ -1793,7 +1796,7 @@ function capNotice(p){let t=document.getElementById("capToast");if(!p.cap){if(t)
   if(!t){t=document.createElement("div");t.id="capToast";t.className="cap-toast";t.setAttribute("role","status");document.body.appendChild(t);t.addEventListener("click",()=>{t.hidden=true;});}
   t.innerHTML=`<b>🎉 ¡Felicidades!</b> Fuiste seleccionado para un descuento de <b>${money(p.cap)}</b>. Tus guantes quedan en <b>${money(PRICE_CAP_TO)} MXN</b>.<span aria-hidden="true">×</span>`;if(!first&&t.hidden)return;t.hidden=false;
   clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true;},7000);}
-function summary(){cleanViper();try{ZONES.forEach(z=>{if((z.name==="Ribetes"||z.name==="Puño")&&isCroc(colors[z.id]))colors[z.id]="#111111";});}catch(e){}renderPrice();updEta();try{renderParts();}catch(e){}
+function summary(){cleanViper();try{ZONES.forEach(z=>{if((z.name==="Ribetes"||z.name==="Puño")&&isCroc(colors[z.id]))colors[z.id]="#111111";if(z.name==="Puño"&&PUNO_NO[colors[z.id]])colors[z.id]=PUNO_NO[colors[z.id]];});}catch(e){}renderPrice();updEta();try{renderParts();}catch(e){}
   $("#sum").innerHTML=`<li><span class="dot" style="background:var(--accent)"></span><span>Peso</span><code>${typeof oz==="number"?oz:16} oz</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Tipo</span><code>${typeof gtype==="string"?TYPES[gtype]:"Sparring"}</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Relleno</span><code>${typeof relleno==="string"?RELLENOS[relleno].name:""}</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Modelo</span><code>${M.name}</code></li>`+(model==="agujeta"?`<li><span class="dot" style="background:var(--ink)"></span><span>Forma de muñeca</span><code>${wristName()}${crossN?" · "+crossColorName():""}</code></li>`:"")+(IMG?`<li><span class="dot" style="background:var(--accent)"></span><span>Nombre o logo</span><code>${IMG.fname||"sí"}</code></li>`:"")+ZONES.map(z=>`<li><span class="dot" style="background:${z.label?(colors[z.id]==='negra'?'#111':'#fff'):swatchBg(colors[z.id])}"></span><span>${z.name}</span><code>${val(z)}</code></li>`).join("");
 }
 function fillSheet(){
@@ -1810,7 +1813,7 @@ function fillSheet(){
     (crossN?`<div class="sgrp"><span class="sgl">Toca una cruz para cambiar su color</span><div class="crossbtns">${crossCols.map((c,i)=>`<button type="button" class="cbx" data-cx="${i+1}" style="background:${swatchBg(c)}" title="Cruz ${i+1}: ${colorName(c)}"><span>${i+1}</span></button>`).join("")}</div><span class="sgl" style="font-weight:500;text-transform:none;letter-spacing:0">También puedes tocar cada cruz directamente en el guante.</span></div><div class="sgrp"><span class="sgl" style="color:var(--ink);font-size:.8rem;border-top:1px solid var(--line);padding-top:8px">Fondo de la muñeca</span></div>`:""):"";
   sw.innerHTML=wf+(z.only?list.map(btn).join(""):
     `<div class="sgrp"><span class="sgl">Colores base</span><div class="sgrid">${PALETTE.map(btn).join("")}</div></div>`+
-    `<div class="sgrp"><span class="sgl">Colores metálicos <b>+${money(METAL_EXTRA)}</b></span><div class="sgrid">${METALS2.map(btn).join("")}</div></div>`+
+    `<div class="sgrp"><span class="sgl">Colores metálicos <b>+${money(METAL_EXTRA)}</b></span><div class="sgrid">${(z.name==="Puño"?METALS2.filter(c=>!PUNO_NO[c]):METALS2).map(btn).join("")}</div>${z.name==="Puño"?`<p class="pm-note">Azul y morado metálico no están disponibles en el puño: ese cuero es muy grueso para moldearse ahí. Sí puedes usarlos en las demás zonas.</p>`:""}</div>`+
     `<div class="sgrp"><span class="sgl">Cuero premium floater (grabado) <b>+${money(FLOATER_EXTRA)}</b></span><div class="sgrid">${FLOATER.map(btn).join("")}</div></div>`+
     (z.name==="Ribetes"||z.name==="Puño"?"":`<div class="sgrp"><span class="sgl">Charol con textura de cocodrilo <b>+${money(CROC_EXTRA)}</b></span><div class="sgrid">${CROC.map(btn).join("")}</div></div>`)+
     (viperOK(current)?(()=>{const F=SITE.fantasma||{},q=Math.max(0,+F.quedan||0),tt=+F.total||2;return `<div class="sgrp vgrp"><span class="sgl">👻 Edición Fantasma Exótica · piel de pitón <b>+${money(VIPER_EXTRA)}</b></span><span class="vtag">${q>0?`Solo ${tt} pares al mes · quedan ${q}`:"Agotada este mes"}</span><div class="sgrid">${q>0?VIPER.map(c=>{const n=((SITE.fantasma||{}).piel||{})[c];return n===0?"":btn(c);}).join(""):""}</div>${q>0?`<span class="vstock">${VIPER.map(c=>{const n=((SITE.fantasma||{}).piel||{})[c];if(n==null)return "";const nm=colorName(c).replace(/^Pitón /,"").replace(/ \(Fantasma Exótica\)/,"");return n===0?`<s>${nm}: agotado</s>`:`<b>${nm}:</b> ${n===1?"queda 1 par":"quedan "+n+" pares"}`;}).filter(Boolean).join(" · ")}</span>`:""}<span class="vnote">Puedes elegir un color de pitón distinto para cada parte del pulgar. Guantes de entrenamiento, no para sparring.</span></div>`;})():""));
@@ -1930,7 +1933,7 @@ function typeKey(heavy){
 const punoMetal=()=>isMetal(colors&&colors[1]);
 const punoNoStamp=()=>!!colors&&(isMetalP(colors[1])||isCroc(colors[1]));   /* metálico o charol: sin nombre ni logo */
 function applyColor(c){
-  if(!current)return;const z=byId(current);if(z.only&&!z.only.includes(c))return;if(z.label&&!LABELS[c])return;
+  if(!current)return;const z=byId(current);if(z&&z.name==="Puño"&&PUNO_NO[c])return;if(z.only&&!z.only.includes(c))return;if(z.label&&!LABELS[c])return;
   const prev=colors[current];
   if(isViper(c)&&!viperOK(current))return;
   if(current===1&&isMetal(c)&&!isMetal(prev)){pendingMetal={c,prev};openMetalWarn();return;}
