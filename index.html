@@ -1200,7 +1200,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 30 nov 2026 · 9:10 a. m.</p>
+<p class="ver" id="siteVer">Versión: 30 nov 2026 · 1:12 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1424,6 +1424,13 @@ for(const k in LABELS){const im=new Image();im.onload=()=>draw();im.src=LABELS[k
 const CNAMES={"#3bb8a0":"Verde aguamarina","#14b1cf":"Azul turquesa","#9fcbea":"Azul pastel","#1f3fd6":"Azul rey","#13254f":"Azul marino","#5a2a84":"Morado","#f5c518":"Amarillo","#1e4d2f":"Verde oscuro","#78c043":"Verde manzana","#00843d":"Verde bandera","#ffffff":"Blanco","#ebe3d3":"Blanco perla","#111111":"Negro","#f6b8cc":"Rosa pastel","#ee5fa1":"Rosa","#c8102e":"Rojo","#4a4b4f":"Gris oscuro","#4a2c1d":"Café oscuro","#b98d64":"Café claro (algodón)"};
 const METALS2=["#c9a227|m","#b9bdc3|m","#2a5db0|m","#b0142a|m","#d4579a|m","#6a2fc9|m"];
 /* metálicos demasiado gruesos para moldear el puño → no se ofrecen en esa zona (se cambian a su color base) */
+/* pulgar: charol solo en la pieza superior O en la inferior, nunca en las dos */
+const isThumbPart=z=>!!z&&/^Pulgar/.test(z.name)&&/superior|inferior/.test(z.name);
+function thumbMate(z){if(!isThumbPart(z))return null;const want=/superior/.test(z.name)?"inferior":"superior";return ZONES.find(o=>o!==z&&isThumbPart(o)&&new RegExp(want).test(o.name))||null;}
+function croCThumbBlocked(z){const m=thumbMate(z);return !!m&&isCroc(colors[m.id]);}
+/* guantes de pelea profesional: sin charol ni víbora; sin azul ni rosa metálico (muy pesados) */
+const PELEA_NO={"#2a5db0|m":"#1f3fd6","#d4579a|m":"#ee5fa1","#c2185b|m":"#ee5fa1"};
+const peleaNo=c=>gtype==="pelea"&&(isCroc(c)||isViper(c)||!!PELEA_NO[c]);
 const PUNO_NO={"#2a5db0|m":"#1f3fd6","#6a2fc9|m":"#5a2a84"};
 const FLOATER=["#f4f2ee|f","#ebe3d3|fp","#f1ede4|p","#151515|f","#4a4b4f|fm"];
 /* charol (piel brillante) con textura de cocodrilo */
@@ -1796,7 +1803,8 @@ function capNotice(p){let t=document.getElementById("capToast");if(!p.cap){if(t)
   if(!t){t=document.createElement("div");t.id="capToast";t.className="cap-toast";t.setAttribute("role","status");document.body.appendChild(t);t.addEventListener("click",()=>{t.hidden=true;});}
   t.innerHTML=`<b>🎉 ¡Felicidades!</b> Fuiste seleccionado para un descuento de <b>${money(p.cap)}</b>. Tus guantes quedan en <b>${money(PRICE_CAP_TO)} MXN</b>.<span aria-hidden="true">×</span>`;if(!first&&t.hidden)return;t.hidden=false;
   clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true;},7000);}
-function summary(){cleanViper();try{ZONES.forEach(z=>{if((z.name==="Ribetes"||z.name==="Puño")&&isCroc(colors[z.id]))colors[z.id]="#111111";if(z.name==="Puño"&&PUNO_NO[colors[z.id]])colors[z.id]=PUNO_NO[colors[z.id]];});}catch(e){}renderPrice();updEta();try{renderParts();}catch(e){}
+function summary(){cleanViper();try{ZONES.forEach(z=>{if((z.name==="Ribetes"||z.name==="Puño")&&isCroc(colors[z.id]))colors[z.id]="#111111";if(z.name==="Puño"&&PUNO_NO[colors[z.id]])colors[z.id]=PUNO_NO[colors[z.id]];});if(gtype==="pelea")ZONES.forEach(z=>{const c=colors[z.id];if(z.label||typeof c!=="string")return;if(isCroc(c))colors[z.id]="#111111";else if(isViper(c))colors[z.id]=base(c);else if(PELEA_NO[c])colors[z.id]=PELEA_NO[c];});
+  ZONES.forEach(z=>{if(isThumbPart(z)&&/inferior/.test(z.name)&&isCroc(colors[z.id])&&croCThumbBlocked(z))colors[z.id]="#111111";});}catch(e){}renderPrice();updEta();try{renderParts();}catch(e){}
   $("#sum").innerHTML=`<li><span class="dot" style="background:var(--accent)"></span><span>Peso</span><code>${typeof oz==="number"?oz:16} oz</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Tipo</span><code>${typeof gtype==="string"?TYPES[gtype]:"Sparring"}</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Relleno</span><code>${typeof relleno==="string"?RELLENOS[relleno].name:""}</code></li><li><span class="dot" style="background:var(--ink)"></span><span>Modelo</span><code>${M.name}</code></li>`+(model==="agujeta"?`<li><span class="dot" style="background:var(--ink)"></span><span>Forma de muñeca</span><code>${wristName()}${crossN?" · "+crossColorName():""}</code></li>`:"")+(IMG?`<li><span class="dot" style="background:var(--accent)"></span><span>Nombre o logo</span><code>${IMG.fname||"sí"}</code></li>`:"")+ZONES.map(z=>`<li><span class="dot" style="background:${z.label?(colors[z.id]==='negra'?'#111':'#fff'):swatchBg(colors[z.id])}"></span><span>${z.name}</span><code>${val(z)}</code></li>`).join("");
 }
 function fillSheet(){
@@ -1813,9 +1821,9 @@ function fillSheet(){
     (crossN?`<div class="sgrp"><span class="sgl">Toca una cruz para cambiar su color</span><div class="crossbtns">${crossCols.map((c,i)=>`<button type="button" class="cbx" data-cx="${i+1}" style="background:${swatchBg(c)}" title="Cruz ${i+1}: ${colorName(c)}"><span>${i+1}</span></button>`).join("")}</div><span class="sgl" style="font-weight:500;text-transform:none;letter-spacing:0">También puedes tocar cada cruz directamente en el guante.</span></div><div class="sgrp"><span class="sgl" style="color:var(--ink);font-size:.8rem;border-top:1px solid var(--line);padding-top:8px">Fondo de la muñeca</span></div>`:""):"";
   sw.innerHTML=wf+(z.only?list.map(btn).join(""):
     `<div class="sgrp"><span class="sgl">Colores base</span><div class="sgrid">${PALETTE.map(btn).join("")}</div></div>`+
-    `<div class="sgrp"><span class="sgl">Colores metálicos <b>+${money(METAL_EXTRA)}</b></span><div class="sgrid">${(z.name==="Puño"?METALS2.filter(c=>!PUNO_NO[c]):METALS2).map(btn).join("")}</div>${z.name==="Puño"?`<p class="pm-note">Azul y morado metálico no están disponibles en el puño: ese cuero es muy grueso para moldearse ahí. Sí puedes usarlos en las demás zonas.</p>`:""}</div>`+
+    `<div class="sgrp"><span class="sgl">Colores metálicos <b>+${money(METAL_EXTRA)}</b></span><div class="sgrid">${(z.name==="Puño"?METALS2.filter(c=>!PUNO_NO[c]):METALS2).filter(c=>!peleaNo(c)).map(btn).join("")}</div>${gtype==="pelea"?`<p class="pm-note">En guantes de <b>pelea profesional</b> no se usan azul ni rosa metálico (son muy pesados), ni charol ni cuero de víbora.</p>`:""}${z.name==="Puño"?`<p class="pm-note">Azul y morado metálico no están disponibles en el puño: ese cuero es muy grueso para moldearse ahí. Sí puedes usarlos en las demás zonas.</p>`:""}</div>`+
     `<div class="sgrp"><span class="sgl">Cuero premium floater (grabado) <b>+${money(FLOATER_EXTRA)}</b></span><div class="sgrid">${FLOATER.map(btn).join("")}</div></div>`+
-    (z.name==="Ribetes"||z.name==="Puño"?"":`<div class="sgrp"><span class="sgl">Charol con textura de cocodrilo <b>+${money(CROC_EXTRA)}</b></span><div class="sgrid">${CROC.map(btn).join("")}</div></div>`)+
+    (z.name==="Ribetes"||z.name==="Puño"||gtype==="pelea"?"":croCThumbBlocked(z)?`<div class="sgrp"><span class="sgl">Charol con textura de cocodrilo</span><p class="pm-note">El charol ya está en la otra pieza del pulgar. Solo se puede en el pulgar <b>superior o</b> en el <b>inferior</b>, no en los dos.</p></div>`:`<div class="sgrp"><span class="sgl">Charol con textura de cocodrilo <b>+${money(CROC_EXTRA)}</b></span><div class="sgrid">${CROC.map(btn).join("")}</div></div>`)+
     (viperOK(current)?(()=>{const F=SITE.fantasma||{},q=Math.max(0,+F.quedan||0),tt=+F.total||2;return `<div class="sgrp vgrp"><span class="sgl">👻 Edición Fantasma Exótica · piel de pitón <b>+${money(VIPER_EXTRA)}</b></span><span class="vtag">${q>0?`Solo ${tt} pares al mes · quedan ${q}`:"Agotada este mes"}</span><div class="sgrid">${q>0?VIPER.map(c=>{const n=((SITE.fantasma||{}).piel||{})[c];return n===0?"":btn(c);}).join(""):""}</div>${q>0?`<span class="vstock">${VIPER.map(c=>{const n=((SITE.fantasma||{}).piel||{})[c];if(n==null)return "";const nm=colorName(c).replace(/^Pitón /,"").replace(/ \(Fantasma Exótica\)/,"");return n===0?`<s>${nm}: agotado</s>`:`<b>${nm}:</b> ${n===1?"queda 1 par":"quedan "+n+" pares"}`;}).filter(Boolean).join(" · ")}</span>`:""}<span class="vnote">Puedes elegir un color de pitón distinto para cada parte del pulgar. Guantes de entrenamiento, no para sparring.</span></div>`;})():""));
   $("#customrow").hidden=true;$("#picker").value=base(colors[current]);
 }
@@ -1933,7 +1941,7 @@ function typeKey(heavy){
 const punoMetal=()=>isMetal(colors&&colors[1]);
 const punoNoStamp=()=>!!colors&&(isMetalP(colors[1])||isCroc(colors[1]));   /* metálico o charol: sin nombre ni logo */
 function applyColor(c){
-  if(!current)return;const z=byId(current);if(z&&z.name==="Puño"&&PUNO_NO[c])return;if(z.only&&!z.only.includes(c))return;if(z.label&&!LABELS[c])return;
+  if(!current)return;const z=byId(current);if(z&&z.name==="Puño"&&PUNO_NO[c])return;if(isCroc(c)&&croCThumbBlocked(z))return;if(peleaNo(c))return;if(z.only&&!z.only.includes(c))return;if(z.label&&!LABELS[c])return;
   const prev=colors[current];
   if(isViper(c)&&!viperOK(current))return;
   if(current===1&&isMetal(c)&&!isMetal(prev)){pendingMetal={c,prev};openMetalWarn();return;}
