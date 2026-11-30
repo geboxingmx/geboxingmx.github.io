@@ -6,6 +6,7 @@
 <meta name="description" content="Diseña tus guantes de box GEboxing: colores, peso, etiqueta y tu nombre o logo. Hechos a mano en México. Envío gratis a todo México.">
 <meta name="theme-color" content="#c8102e">
 <style>*,*::before,*::after{box-sizing:border-box}:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="garcss">.gar-note{border:2px solid #6b3fa0;border-radius:12px;padding:14px 16px;margin:0 0 14px;background:var(--panel,#f6f5f2)}.gar-note .gar-t{margin:0 0 6px;font-size:1.15rem;font-weight:800}.gar-note ul{margin:0;padding-left:1.1em;display:grid;gap:6px}.met-warn{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#5a3d00;border:1px solid #e0b64a;font-size:.9rem;line-height:1.35}</style>
 <style id="etacss">.eta-big{display:grid;gap:3px;margin:10px 0;padding:14px 16px;border-radius:12px;background:#1f7a45;color:#fff;text-align:left}.eta-big small{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.95}.eta-big b{font-family:"Barlow Condensed","Anton",Impact,sans-serif;font-size:1.75rem;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}.eta-big span{font-size:.82rem;opacity:.92}.fin-eta .eta-big{margin:0 0 4px}.fin-eta:not(.slow){padding:0;border:0;background:none}.bb-eta{display:block!important;font-size:.78rem!important;font-weight:800;color:#1f7a45;white-space:nowrap}.bb-eta.slow{color:#1f7a45}@media (max-width:780px){.bb-price{display:flex;flex-direction:column;line-height:1.1}}</style>
 <style id="capcss">.cap-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9995;width:min(520px,calc(100% - 32px));background:#1f7a45;color:#fff;border-radius:14px;padding:14px 40px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:.98rem;line-height:1.35;cursor:pointer;animation:capin .35s ease}.cap-toast[hidden]{display:none}.cap-toast span{position:absolute;right:14px;top:10px;font-size:1.3rem}@keyframes capin{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}#priceLines li.cap{color:#1f7a45;font-weight:800}#priceLines li>span:last-child{white-space:nowrap;padding-left:8px}</style>
 <style id="savecss">.planb.saved{border-color:#1f7a45}.planb.saved h4{color:#1f7a45}</style>
@@ -1003,6 +1004,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
           <div class="k-total"><span>Total</span><b id="kTot">$1,600</b></div>
           <p class="k-eta" id="kEta"></p>
           <label class="terms full" id="kTermsL"><input type="checkbox" id="kTerms"> <span>Acepto los <button type="button" class="tlink" id="kTermsBtn">términos y condiciones</button>. Entiendo que <b>al confirmar mi diseño ya no hay cambios ni devoluciones</b>.</span></label>
+          <p class="met-warn" id="kMetWarn" hidden>⚠️ Entiendo que los <b>tonos metálicos, en cualquier zona de la concha, llegan a despintarse con el uso</b>; es normal en estos tonos y <b>no tiene garantía</b>.</p>
           <span class="k-lbl">¿Cómo quieres pagar?</span>
           <div class="k-seg k-pay" role="group" aria-label="Forma de pago"><button type="button" class="fch" data-kpay="msi" aria-pressed="false">Meses sin intereses<small>Mercado Pago</small></button><button type="button" class="fch" data-kpay="mitad" aria-pressed="false">50% y 50%<small>Transferencia</small></button></div>
           <div class="shipf">
@@ -1038,6 +1040,15 @@ body.sheet-on .buybar{transform:translateY(115%)}
   <div class="view" id="v-garantias" hidden>
     <div class="vhead"><h2>Política de garantías y reembolsos</h2></div>
     <section class="care">
+      <div class="gar-note">
+        <p class="gar-t">🛡️ La garantía es en <b>costuras</b></p>
+        <ul>
+          <li>Costuras: <b>3 meses</b>. Si una costura se abre, la reparamos.</li>
+          <li><b>La despintura del cuero NO tiene garantía.</b> Con el uso, el roce y el sudor el tinte se va gastando; es normal en los guantes de cuero.</li>
+          <li><b>Tonos metálicos:</b> en cualquier zona del guante llegan a despintarse. Es normal en estos tonos y no tiene garantía.</li>
+          <li>Tampoco cubre rayones, golpes, humedad, calor ni mal almacenamiento.</li>
+        </ul>
+      </div>
       <p class="care-help">Resumen en imagen. Tócala para verla en grande.</p>
       <button class="ph care-img" type="button" data-zoom="fotos/garantias-y-cuidado.jpg" data-cap="Política de garantías y cuidado de los guantes GEboxing" aria-label="Ver en grande: política de garantías y cuidado de los guantes"><img src="fotos/garantias-y-cuidado.jpg" alt="Resumen: garantía de costuras 3 meses; garantía de estampados 1 semana con reembolso de $150 MXN por estampado o 25% de descuento en la siguiente compra; no incluye rayones, desgaste por uso, golpes, humedad, calor ni almacenamiento incorrecto; cuero de primer grano; cuidados: limpiar el sudor con toalla de microfibra, vaselina solo para limpiar y secar en lugar fresco y ventilado." loading="lazy"></button>
     </section>
@@ -1083,6 +1094,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       <p class="fin-small">Revisa con calma tu hoja de diseño. Si quieres cambiar algo, toca <b>Seguir editando</b>.</p>
       <div class="fin-ok">
         <label class="terms full"><input type="checkbox" id="s_terms"> <span>Acepto los <button type="button" class="tlink" id="openTerms">términos y condiciones</button> (precios, tiempos de entrega, garantías y envíos). Entiendo que <b>al confirmar mi diseño ya no hay cambios ni devoluciones</b>.</span></label>
+        <p class="met-warn" id="metWarn" hidden>⚠️ Entiendo que los <b>tonos metálicos, en cualquier zona del guante, llegan a despintarse con el uso</b>; es normal en estos tonos y <b>no tiene garantía</b>. Al aceptar los términos lo aceptas.</p>
         <p class="ship-err" id="termErr" aria-live="polite"></p>
         <button class="act primary fin-next" id="finNext" type="button">Siguiente: forma de pago ›</button>
       </div>
@@ -1187,7 +1199,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 28 nov 2026 · 1:12 p. m.</p>
+<p class="ver" id="siteVer">Versión: 29 nov 2026 · 8:16 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1258,12 +1270,12 @@ body.sheet-on .buybar{transform:translateY(115%)}
         <div class="tc-b" id="tc_envio" hidden><ul><li><b>Envío gratis</b> a todo México.</li><li>Los envíos a otros países se <b>cotizan aparte</b>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#6b3fa0">
-        <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_garantia"><span class="tc-i" aria-hidden="true">🛡️</span><span class="tc-t"><b>Garantía</b><small>Costuras 3 meses · estampados 1 semana</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_garantia" hidden><ul><li>Costuras: <b>3 meses</b>. Estampados: <b>1 semana</b>.</li><li><b>No cubre</b> rayones, desgaste del tinte, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_garantia"><span class="tc-i" aria-hidden="true">🛡️</span><span class="tc-t"><b>Garantía</b><small>Costuras 3 meses · la despintura no tiene garantía</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
+        <div class="tc-b" id="tc_garantia" hidden><ul><li>Costuras: <b>3 meses</b>. Estampados: <b>1 semana</b>.</li><li>La garantía es en <b>costuras</b>. <b>La despintura del cuero no tiene garantía.</b></li><li><b>Tonos metálicos:</b> en cualquier zona llegan a despintarse; es normal y no tiene garantía.</li><li><b>No cubre</b> rayones, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#a86f00">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_metal"><span class="tc-i" aria-hidden="true">⚠️</span><span class="tc-t"><b>Puño metálico</b><small>Sin garantía por desgaste</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_metal" hidden><ul><li>Los tonos metálicos en el puño <b>no tienen garantía</b> por desgaste del cuero.</li><li>Con puño metálico o de charol <b>no se puede</b> poner nombre ni logo.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_metal" hidden><ul><li>Los tonos metálicos <b>en cualquier zona</b> llegan a despintarse con el uso; es normal y <b>no tienen garantía</b>.</li><li>Con puño metálico o de charol <b>no se puede</b> poner nombre ni logo.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#3a3a3a">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_bordado"><span class="tc-i" aria-hidden="true">🧵</span><span class="tc-t"><b>Estampado y bordado</b><small>Bordado se cotiza aparte</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
@@ -1316,7 +1328,8 @@ El resultado son guantes firmes desde el primer golpe, que protegen tu mano y qu
 3. La garantía no incluye
 
 • Rayones.
-• Desgaste o deterioro del tinte del cuero.
+• Despintura, desgaste o deterioro del tinte del cuero (la garantía es en costuras).
+• Despintura de tonos metálicos en cualquier zona del guante: es normal en estos tonos.
 • Daños estéticos normales por uso.
 
 Nota: el cuero que utilizamos es cuero de primer grano con tinte en spray de alta calidad; sin embargo, la garantía no cubre el desgaste visual del acabado.
@@ -2611,9 +2624,9 @@ const QRG=new Image();QRG.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYw
 function drawQR(x,X,Y,Wd,font){if(!QRG.complete||!QRG.naturalWidth)return Y;x.save();const S=170;Y+=14;
   x.fillStyle="#f6f5f2";x.fillRect(X,Y,Wd,S+28);x.strokeStyle="#d8d5cf";x.lineWidth=2;x.strokeRect(X,Y,Wd,S+28);
   x.imageSmoothingEnabled=false;x.drawImage(QRG,X+14,Y+14,S,S);x.imageSmoothingEnabled=true;
-  x.fillStyle="#141414";x.font=`800 30px ${font}`;x.textBaseline="top";x.fillText("Garantías y cuidado de tu equipo GEboxing",X+S+36,Y+40);
-  x.fillStyle="#5f5d58";x.font=`500 22px ${font}`;x.fillText("Escanea el código con la cámara de tu celular",X+S+36,Y+86);
-  x.fillText("www.geboxing.com.mx/#garantias",X+S+36,Y+118);x.restore();return Y+S+28+12;}
+  x.fillStyle="#141414";x.font=`800 30px ${font}`;x.textBaseline="top";x.fillText("Revisa nuestras garantías",X+S+36,Y+30);
+  x.fillStyle="#5f5d58";x.font=`500 21px ${font}`;x.fillText("Te recomendamos leerlas antes de usar tus guantes.",X+S+36,Y+72);x.fillText("La garantía es en costuras; la despintura no aplica.",X+S+36,Y+102);
+  x.fillText("Escanea el código · www.geboxing.com.mx/#garantias",X+S+36,Y+132);x.restore();return Y+S+28+12;}
 function buildSummary(){
   const glove=renderGloveClean(),W2=1080,pad=56,font="Barlow, system-ui, -apple-system, Segoe UI, sans-serif",disp="'Barlow Condensed', Arial Narrow, sans-serif";
   const c=document.createElement("canvas"),x=c.getContext("2d");c.width=W2;c.height=4200;
@@ -2768,7 +2781,7 @@ function finStep(n){if(n===3)renderPay();if(n===4)renderRev();[1,2,3,4].forEach(
 function openFinal(){
   if(!ORDER_DATE)ORDER_DATE=Date.now();
   if(window.stepDone)stepDone("comprar");
-  closeSheet();closeStamp();if(!FOLIO)newFolio();finStep(1);if($("#finModal").hidden){try{history.pushState({fin:1},"");}catch(_){}}$("#termErr").textContent="";$("#reqErr").textContent="";renderFinOz();{const cz=cerrada(),bl=bloqueado();$("#buyT1").textContent=bl?"Guardar mis hojas":(cz?"Apartar mi lugar":"Comprar ahora");$("#buyT2").textContent=bl?"para apartar lugar el "+abreTxt():(cz?"para el "+abreTxt()+" y enviar mis hojas":"y enviar mis hojas a GEboxing");document.getElementById("finHow").hidden=bl;const n=document.getElementById("finClosed");if(n){n.hidden=!cz;if(cz)n.innerHTML=bl?`🔒 <b>Pedidos cerrados por ahora.</b> Guarda tus hojas en la galería de tu celular y <b>mándalas por WhatsApp al 351 209 6269 a partir del ${abreTxt()}</b> para apartar tu lugar. Las fechas de entrega ya cuentan desde ese día.`:`🔒 <b>Ventana de pedidos cerrada.</b> Tu pedido queda <b>apartado</b> y entra el <b>${abreTxt()}</b>. Las fechas de entrega ya cuentan desde ese día.`;}}$("#finModal").hidden=false;refreshFinal();
+  closeSheet();closeStamp();if(!FOLIO)newFolio();finStep(1);if($("#finModal").hidden){try{history.pushState({fin:1},"");}catch(_){}}$("#termErr").textContent="";$("#reqErr").textContent="";renderFinOz();{const mw=document.getElementById("metWarn");if(mw)mw.hidden=!Object.values(colors).some(c=>typeof c==="string"&&/\|f?m/.test(c));}{const cz=cerrada(),bl=bloqueado();$("#buyT1").textContent=bl?"Guardar mis hojas":(cz?"Apartar mi lugar":"Comprar ahora");$("#buyT2").textContent=bl?"para apartar lugar el "+abreTxt():(cz?"para el "+abreTxt()+" y enviar mis hojas":"y enviar mis hojas a GEboxing");document.getElementById("finHow").hidden=bl;const n=document.getElementById("finClosed");if(n){n.hidden=!cz;if(cz)n.innerHTML=bl?`🔒 <b>Pedidos cerrados por ahora.</b> Guarda tus hojas en la galería de tu celular y <b>mándalas por WhatsApp al 351 209 6269 a partir del ${abreTxt()}</b> para apartar tu lugar. Las fechas de entrega ya cuentan desde ese día.`:`🔒 <b>Ventana de pedidos cerrada.</b> Tu pedido queda <b>apartado</b> y entra el <b>${abreTxt()}</b>. Las fechas de entrega ya cuentan desde ese día.`;}}$("#finModal").hidden=false;refreshFinal();
   $("#finWa").textContent=WA?waPretty(WA):"(pronto publicaremos el número)";$("#finCopy").hidden=!WA;const l=waLink(WA);$("#finWaLink").hidden=!l;if(l)$("#finWaLink").href=l;}
 function closeFinal(){if($("#finModal").hidden)return;$("#finModal").hidden=true;try{if(history.state&&history.state.fin)history.back();}catch(_){}}
 window.addEventListener("popstate",()=>{if(!$("#finModal").hidden)$("#finModal").hidden=true;});
@@ -3105,7 +3118,7 @@ function kRender(){kFixStamp();if(!K.pn){K.txt="";K.logo=null;}if(!K.px){K.xs=[]
   if(p.m)L.push(["Color metálico","+"+money(p.m)]);if(p.f)L.push(["Cuero premium floater/perla","+"+money(p.f)]);if(p.fg)L.push(["🎁 Floater incluido por llevar metálico","−"+money(p.fg)]);if(p.cr)L.push(["Charol cocodrilo","+"+money(p.cr)]);
   if(p.ve)L.push(["Cierre de velcro premium","+"+money(p.ve)]);if(p.st)L.push([K.logo?"Logo":"Nombre","+"+money(p.st)]);if(p.x)L.push([`Cruces (${K.xs.length} × $20)`,"+"+money(p.x)]);
   if(p.rd)L.push(["🎁 Descuento especial en este modelo","−"+money(p.rd)]);
-  $k("kSum").innerHTML=L.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("");$k("kTot").textContent=money(p.total);$k("kTotTop").textContent=money(p.total);
+  $k("kSum").innerHTML=L.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("");$k("kTot").textContent=money(p.total);$k("kTotTop").textContent=money(p.total);{const mw=$k("kMetWarn");if(mw)mw.hidden=!(/\|f?m/.test(K.L)||/\|f?m/.test(K.R));}
   const e=kEta();$k("kEta").innerHTML=etaBig(e.A,e.B,e.a,e.b," · envío gratis").replace("Tus guantes llegan","Tu concha llega");
   kSave();if(window.kManiSoon)window.kManiSoon();}
 function kPt(e){const s=$k("kSvg"),r=s.getBoundingClientRect(),vb={w:800,h:860},sc=Math.min(r.width/vb.w,r.height/vb.h),ox=(r.width-vb.w*sc)/2,oy=(r.height-vb.h*sc)/2;return{x:(e.clientX-r.left-ox)/sc,y:(e.clientY-r.top-oy)/sc};}
