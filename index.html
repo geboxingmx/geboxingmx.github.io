@@ -1176,7 +1176,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <details class="fin-more"><summary>Ver mis hojas de pedido</summary>
       <div class="fin-sheets"><img id="finImg1b" class="fin-img" alt="Hoja 1: diseño de tus guantes"><img id="finImg2" class="fin-img" alt="Hoja 2: costo, pago y entrega"></div>
-      <p class="fin-small">Muy importante: tu diseño será <b>revisado y verificado por el equipo de GEboxing</b> antes de pasar a fabricación. Al tocar <b>Comprar ahora</b> tus hojas se envían al WhatsApp de GEboxing y te atenderá un asesor.</p>
+      <p class="fin-small">Muy importante: tu diseño será <b>revisado y verificado por el equipo de GEboxing</b> antes de pasar a fabricación. Al tocar <b>Comprar ahora</b> tus hojas serán enviadas al WhatsApp y <b>yo te atenderé personalmente</b>: revisaré tu pedido y resolveré las dudas que tengas.</p>
       <div class="fin-wa"><span>WhatsApp oficial GEboxing:</span> <b id="finWa"></b>
         <button class="act sm" id="finCopy" type="button">Copiar número</button>
         
@@ -1201,7 +1201,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 13 dic 2026 · 2:30 p. m.</p>
+<p class="ver" id="siteVer">Versión: 14 dic 2026 · 8:30 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1261,7 +1261,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <div class="tc" style="--tc:#c8102e">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_pedido"><span class="tc-i" aria-hidden="true">📋</span><span class="tc-t"><b>Tu pedido</b><small>Vista previa, precio y confirmación</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_pedido" hidden><ul><li>El diseño es una <b>vista previa</b>. GEboxing lo revisa antes de fabricarlo y los tonos reales del cuero pueden variar ligeramente.</li><li>El precio es el <b>total de tu hoja de diseño</b>.</li><li>Tu pedido se confirma por <b>WhatsApp</b> con un asesor.</li><li>Revisa bien la <b>ortografía</b> de tu nombre o logo: se estampa tal como lo escribiste.</li><li>Formas de pago: <b>meses sin intereses</b> con link de Mercado Pago, o <b>50% para iniciar</b> y 50% al terminar por transferencia. Te enviamos el link o la cuenta por WhatsApp.</li><li>Por ser guantes <b>hechos a mano y personalizados</b>, una vez confirmado tu diseño <b>no hay cambios ni devoluciones</b> (salvo garantía).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_pedido" hidden><ul><li>El diseño es una <b>vista previa</b>. GEboxing lo revisa antes de fabricarlo y los tonos reales del cuero pueden variar ligeramente.</li><li>El precio es el <b>total de tu hoja de diseño</b>.</li><li>Tu pedido se confirma por <b>WhatsApp</b> y yo te atiendo personalmente.</li><li>Revisa bien la <b>ortografía</b> de tu nombre o logo: se estampa tal como lo escribiste.</li><li>Formas de pago: <b>meses sin intereses</b> con link de Mercado Pago, o <b>50% para iniciar</b> y 50% al terminar por transferencia. Te enviamos el link o la cuenta por WhatsApp.</li><li>Por ser guantes <b>hechos a mano y personalizados</b>, una vez confirmado tu diseño <b>no hay cambios ni devoluciones</b> (salvo garantía).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#1f7a45">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_entrega"><span class="tc-i" aria-hidden="true">⏱️</span><span class="tc-t"><b>Tiempos de entrega</b><small>23 a 27 o 25 a 33 días hábiles</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
@@ -1380,7 +1380,9 @@ Resumen rápido
   esperaExtra:9,
   /* Ventana de pedidos cerrada: hasta esta fecha (AAAA-MM-DD) se avisa y los pedidos se toman como apartado. null = abierta */
   cerrada:{abre:"2026-12-14T09:00",vacantes:8,bloquear:true,semanas:3},
-  vacantes:{total:8, porDia:[1,6,5,4,3,2,1], hoy:null},
+  vacantes:{total:8, porDia:[1,6,5,4,3,2,1], hoy:null,
+    /* Se vende 1 lugar por hora: desde esta hora empieza en "inicio" y baja 1 cada hora hasta "minimo". null = usar porDia */
+    porHora:{desde:"2026-12-14T09:00",inicio:8,minimo:1}},
 
   /* 7. Edición Fantasma Exótica (piel de pitón): solo 2 pares al mes. quedan = los que no se han apartado este mes. */
   fantasma:{quedan:2, total:2,
@@ -2966,7 +2968,7 @@ updBuybar();
 setTimeout(()=>{openOrderFromLink().catch(()=>{});},50);
 /* letrero de bienvenida: simple y directo (lugares + fecha de entrega real) */
 (function(){
-  const V=SITE.vacantes||{},hoy=new Date(),tot=Math.max(1,+V.total||8),q=Math.max(0,V.hoy!=null?+V.hoy:Array.isArray(V.porDia)?+V.porDia[hoy.getDay()]:+V.quedan||0),FX=(SITE.fantasma&&+SITE.fantasma.quedan)||0,sab=hoy.getDay()===6||hoy.getDay()===0;
+  const V=SITE.vacantes||{},hoy=new Date(),tot=Math.max(1,+V.total||8),qNow=()=>{const H=V.porHora,t=H&&new Date(H.desde).getTime();if(H&&Date.now()>=t)return Math.max(+H.minimo||1,(+H.inicio||tot)-Math.floor((Date.now()-t)/3600000));return Math.max(0,V.hoy!=null?+V.hoy:Array.isArray(V.porDia)?+V.porDia[new Date().getDay()]:+V.quedan||0);};let q=qNow();const FX=(SITE.fantasma&&+SITE.fantasma.quedan)||0,sab=hoy.getDay()===6||hoy.getDay()===0;
   const addBD=(d0,n)=>{const d=new Date(d0);let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)k++;}return d;};
   const XX=+(SITE.esperaExtra||0),CZ=cerrada(),B0=CZ?baseDate():hoy;
   const dm=d=>d.toLocaleDateString("es-MX",{day:"numeric",month:"long"}),A=addBD(B0,14+XX),B=addBD(B0,18+XX);
@@ -3011,6 +3013,11 @@ setTimeout(()=>{openOrderFromLink().catch(()=>{});},50);
    if(bt){if(q<=0)bt.firstElementChild.textContent="Esta semana ya se llenó · aparta para la próxima";if(CZ&&SITE.cerrada.bloquear){bt.classList.add("closed");bt.firstElementChild.textContent="🔒 Pedidos cerrados · puedes seguir diseñando";bt.lastElementChild.innerHTML=`Abrimos en <b id="cupoCd"></b> · ${abreTxt()}`;}
    else if(CZ){bt.classList.add("closed");bt.firstElementChild.textContent=`🔒 Ventana de pedidos cerrada · abrimos el ${abreTxt()} con ${+(SITE.cerrada.vacantes||8)} lugares`;bt.lastElementChild.innerHTML="Aparta tu lugar desde hoy · te llegan "+$("#welDate").textContent;}bt.addEventListener("click",open);}}
   if(!seen&&!/^#pedido=/.test(location.hash))open();   /* ventana informativa al entrar (una vez por visita) */
+  /* lugares que bajan cada hora: se actualizan solos sin recargar la página */
+  if(V.porHora&&!CZ)setInterval(()=>{const n=qNow();if(n===q)return;q=n;
+    const wn=document.getElementById("welN");if(wn)wn.textContent=q;if(q===1)$("#welT").innerHTML="¡Queda solo <em id=\"welN\">1</em> lugar esta semana!";
+    $("#welBarTxt").textContent=`${tot-q} de ${tot} apartados`;$("#welBar").style.width=Math.round((tot-q)/tot*100)+"%";
+    const cn=document.getElementById("cupoN"),bt=document.getElementById("cupoBtn");if(cn)cn.textContent=q;if(bt&&q===1)bt.firstElementChild.innerHTML="🔥 Queda solo 1 lugar esta semana";},30000);
 })();
 
 /* ---------- datos de envío ---------- */
