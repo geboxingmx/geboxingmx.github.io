@@ -1201,7 +1201,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 14 dic 2026 · 10:10 a. m.</p>
+<p class="ver" id="siteVer">Versión: 14 dic 2026 · 10:45 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1261,7 +1261,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <div class="tc" style="--tc:#c8102e">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_pedido"><span class="tc-i" aria-hidden="true">📋</span><span class="tc-t"><b>Tu pedido</b><small>Vista previa, precio y confirmación</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_pedido" hidden><ul><li>El diseño es una <b>vista previa</b>. GEboxing lo revisa antes de fabricarlo y los tonos reales del cuero pueden variar ligeramente.</li><li>El precio es el <b>total de tu hoja de diseño</b>.</li><li>Tu pedido se confirma por <b>WhatsApp</b> y yo te atiendo personalmente.</li><li>Revisa bien la <b>ortografía</b> de tu nombre o logo: se estampa tal como lo escribiste.</li><li>Formas de pago: <b>meses sin intereses</b> con link de Mercado Pago, o <b>50% para iniciar</b> y 50% al terminar por transferencia. Te enviamos el link o la cuenta por WhatsApp.</li><li>Por ser guantes <b>hechos a mano y personalizados</b>, una vez confirmado tu diseño <b>no hay cambios ni devoluciones</b> (salvo garantía).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_pedido" hidden><ul><li>El diseño es una <b>vista previa</b>. GEboxing lo revisa antes de fabricarlo y los tonos reales del cuero pueden variar ligeramente.</li><li>El precio es el <b>total de tu hoja de diseño</b>.</li><li>Tu pedido se confirma por <b>WhatsApp</b> y yo te atiendo personalmente.</li><li>Al aceptar estos términos, la <b>fecha y hora de tu aceptación</b> quedan registradas en tu hoja de pedido y en tu mensaje de WhatsApp.</li><li>Revisa bien la <b>ortografía</b> de tu nombre o logo: se estampa tal como lo escribiste.</li><li>Formas de pago: <b>meses sin intereses</b> con link de Mercado Pago, o <b>50% para iniciar</b> y 50% al terminar por transferencia. Te enviamos el link o la cuenta por WhatsApp.</li><li>Por ser guantes <b>hechos a mano y personalizados</b>, una vez confirmado tu diseño <b>no hay cambios ni devoluciones</b> (salvo garantía).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#1f7a45">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_entrega"><span class="tc-i" aria-hidden="true">⏱️</span><span class="tc-t"><b>Tiempos de entrega</b><small>23 a 27 o 25 a 33 días hábiles</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
@@ -2631,14 +2631,26 @@ function waMessage(){const L=designLines().map(([a,b])=>`• ${a}: ${b}`).join("
   const d=delivery(),S=shipLines().map(([a,b])=>`• ${a}: ${b}`).join("\n");
   const [h1,h2]=halves(),intro=PAY==="msi"?`Hola, quiero que me generes un link de Mercado Pago a meses sin intereses por ${money(p.total)} MXN, ya que quiero este modelo.`:
     PAY==="mitad"?`Hola, quiero que fabriques este diseño personalizado. Pásame la cuenta para depositar el 50% (${money(h1)} MXN) para que inicies, y el resto (${money(h2)} MXN) te lo pago cuando termines.`:"Hola GEboxing, quiero hacer este pedido.";
-  return `#PEDIDOGEBOXING\n${intro}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}Fecha del pedido: ${sdate(d.hoy)}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)} (${d.a} a ${d.b} días hábiles)\n\nDISEÑO\n${L}\n\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""} (envío gratis a todo México)`+(o?`\nObservaciones: ${o}`:"")+`\n\nForma de pago: ${PAY?PAY_NAME[PAY]:"por definir"}\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+(LOGO?"\n\n📎 Mi logo te lo envío por aquí.":"")+`\n\n📎 Te envío mis 2 hojas del pedido (diseño y costo).`;}
+  return `#PEDIDOGEBOXING\n${intro}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}Fecha del pedido: ${sdate(d.hoy)}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)} (${d.a} a ${d.b} días hábiles)\n\nDISEÑO\n${L}\n\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""} (envío gratis a todo México)`+(o?`\nObservaciones: ${o}`:"")+`\n\nForma de pago: ${PAY?PAY_NAME[PAY]:"por definir"}\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+tycMsg(TYC_AT)+(LOGO?"\n\n📎 Mi logo te lo envío por aquí.":"")+`\n\n📎 Te envío mis 2 hojas del pedido (diseño y costo).`;}
 function fichaTxt(){return `Onzas: ${oz} oz · Modelo: ${model==="velcro"?"Velcro":"Agujeta"}`+(model==="agujeta"?` · Muñeca: ${crossN?"Cruces":(wristTriple?"TRIPLE":"Sencilla")}`:"")+`\nRelleno: ${RELLENOS[relleno].name}`;}
+/* Registro de aceptación de términos: fecha/hora, versión y huella del texto. Va en la hoja 2 y en el WhatsApp del cliente. */
+const TYC_VER="14 dic 2026";let TYC_AT=null,K_TYC_AT=null;
+function tycHash(){const t=(document.querySelector("#infoModal .modal-body")?.textContent||"").replace(/\s+/g," ").trim();let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,"0");}
+function tycWhen(d){d=d||new Date();try{return d.toLocaleString("es-MX",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Mexico_City"})+" (hora del centro de México)";}catch(e){return d.toLocaleString("es-MX");}}
+const TYC_POINTS=["Mis guantes son personalizados y hechos a mano: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía).","La garantía es solo en costuras (3 meses). La despintura del cuero no tiene garantía; los tonos metálicos llegan a despintarse con el uso.","Las fechas de entrega son estimadas y cuentan desde que GEboxing confirma mi pedido."];
+function tycMsg(at,obj){at=at||new Date();return `\n\n✅ ACEPTO LOS TÉRMINOS Y CONDICIONES de GEboxing (versión ${TYC_VER}, huella ${tycHash()}), aceptados el ${tycWhen(at)}. Entiendo que ${obj||"mis guantes son personalizados y hechos a mano"}: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía en costuras), y que la despintura no tiene garantía.`;}
+function tycBlock(x,pad,y,w,font,at,who,folio,points){at=at||new Date();const L=[];x.font=`500 19px ${font}`;
+  const head=`${who?who+" aceptó":"El cliente aceptó"} los términos y condiciones de GEboxing el ${tycWhen(at)}. ${folio?"Folio "+folio+" · ":""}versión ${TYC_VER} · huella ${tycHash()}.`;
+  wrapText(x,head,w-40).forEach(l=>L.push([l,"500"]));points.forEach(t=>wrapText(x,"• "+t,w-40).forEach(l=>L.push([l,"500"])));
+  const h=64+L.length*27;x.fillStyle="#f1f8f3";x.fillRect(pad,y,w,h);x.strokeStyle="#1f7a45";x.lineWidth=2;x.strokeRect(pad,y,w,h);
+  x.fillStyle="#1f7a45";x.font=`800 21px ${font}`;x.fillText("✅ ACEPTACIÓN DE TÉRMINOS Y CONDICIONES",pad+20,y+18);
+  let yy=y+52;x.fillStyle="#141414";L.forEach(([l])=>{x.font=`500 19px ${font}`;x.fillText(l,pad+20,yy);yy+=27;});return y+h+24;}
 function shareMessage(){const p=price(),d=delivery(),o=($("#obs")?.value||"").trim(),[h1,h2]=halves();
   const intro=PAY==="msi"?`Hola, quiero que me generes un link de Mercado Pago a meses sin intereses por ${money(p.total)} MXN, ya que quiero este modelo.`:
     PAY==="mitad"?`Hola, quiero que fabriques este diseño personalizado. Pásame la cuenta para depositar el 50% (${money(h1)} MXN) para que inicies, y el resto (${money(h2)} MXN) te lo pago cuando termines.`:"Hola GEboxing, quiero hacer este pedido.";
   const ap=cerrada()?`\n🔒 APARTADO para la ventana del ${abreTxt()} (las fechas cuentan desde ese día).`:"";
   let s=`#PEDIDOGEBOXING\n${intro}${ap}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}${fichaTxt()}\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)}\n\nEn las imágenes van mi diseño (hoja 1) y el costo (hoja 2)`+(IMG?(IMG.isText&&txt.dual?" y mis 2 estampados (uno para cada guante)":" y mi estampado"):"")+`.\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`;
-  if(o)s+=`\nObservaciones: ${o.slice(0,240)}`;return s.slice(0,1400);}
+  if(o)s+=`\nObservaciones: ${o.slice(0,240)}`;s=s.slice(0,1400);return s+tycMsg(TYC_AT);}
 function waLink(n){let d=String(n||"").replace(/\D/g,"");if(d.length===10)d="52"+d;return d?"https://wa.me/"+d+"?text="+encodeURIComponent(waMessage()):"";}
 function designLines(){
   const L=[["Uso",TYPES[gtype]],["Modelo",M.name+(model==="velcro"?" premium":"")],["Peso",oz+" oz"],["Relleno",RELLENOS[relleno].name]];
@@ -2747,6 +2759,7 @@ function buildShipping(){
   y+=10;x.fillStyle="#d3d1cc";x.fillRect(pad,y,W2-pad*2,2);y+=24;
   x.font=`italic 800 34px ${disp}`;x.fillStyle="#c8102e";x.fillText("Total: "+money(p.total)+" MXN",pad,y);x.font=`700 20px ${font}`;x.fillStyle="#1f7a45";x.textAlign="right";x.fillText("Envío gratis a todo México",W2-pad,y+8);x.textAlign="left";y+=60;
   x.font=`500 18px ${font}`;x.fillStyle="#5f5d58";
+  y=tycBlock(x,pad,y,W2-pad*2,font,TYC_AT,CLI,FOLIO,TYC_POINTS);x.font=`500 18px ${font}`;x.fillStyle="#5f5d58";
   wrapText(x,"Después de pagar, envía tu comprobante de pago por WhatsApp y espera la confirmación del taller GEboxing. Las fechas son estimadas y empiezan a contar cuando GEboxing confirma tu pedido. Tu diseño será revisado y verificado por nuestro equipo antes de fabricarse.",W2-pad*2).forEach(l=>{x.fillText(l,pad,y);y+=26;});
   y=drawQR(x,pad,y,W2-pad*2,font);if(WA){y+=8;x.font=`700 20px ${font}`;x.fillStyle="#141414";x.fillText("WhatsApp oficial GEboxing: "+waPretty(WA),pad,y);y+=30;}
   y+=pad-10;const out=document.createElement("canvas");out.width=W2;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out;}
@@ -2850,7 +2863,7 @@ $("#finNext").addEventListener("click",()=>{const rq=reqCheck();const ok=documen
   if(!rq){document.getElementById("finReq").scrollIntoView({block:"center",behavior:"smooth"});if(ok)return;}
   if(!ok){$("#termErr").textContent="Para continuar, lee y acepta los términos y condiciones.";return;}if(!rq)return;
   $("#termErr").textContent="";typeKey(true);finStep(3);refreshFinal();});
-$("#s_terms").addEventListener("change",()=>{if($("#s_terms").checked){$("#termErr").textContent="";document.querySelector(".terms").classList.remove("bad");}});
+$("#s_terms").addEventListener("change",()=>{TYC_AT=$("#s_terms").checked?new Date():null;if($("#s_terms").checked){$("#termErr").textContent="";document.querySelector(".terms").classList.remove("bad");}});
 $("#finBack").addEventListener("click",()=>{finStep(1);});
 document.querySelectorAll("[data-fgo]").forEach(b=>b.addEventListener("click",()=>finStep(+b.dataset.fgo)));
 $("#finNext2").addEventListener("click",()=>{if(!shipFormCheck(true))return;$("#shipErr").textContent="";typeKey(true);
@@ -3220,7 +3233,7 @@ KF.concat(["k_ok"]).forEach(id=>$k(id).addEventListener(id==="k_edo"||id==="k_ok
   if(id==="k_cp")$k("k_cp").value=$k("k_cp").value.replace(/\D/g,"").slice(0,5);if(["k_cp","k_edo"].includes(id))kCpHint();
   try{localStorage.setItem("gebx_ship",JSON.stringify({nom:kv("k_nom"),tel:kv("k_tel"),calle:kv("k_calle"),col:kv("k_col"),cp:kv("k_cp"),edo:kv("k_edo"),cd:kv("k_cd"),ref:kv("k_ref")}));}catch(e){}}));
 try{const s=JSON.parse(localStorage.getItem("gebx_ship")||"null");if(s){$k("k_nom").value=s.nom||"";$k("k_tel").value=s.tel||"";$k("k_calle").value=s.calle||"";$k("k_col").value=s.col||"";$k("k_cp").value=s.cp||"";$k("k_edo").value=s.edo||"";$k("k_cd").value=s.cd||"";$k("k_ref").value=s.ref||"";}}catch(e){}
-$k("kTerms").addEventListener("change",()=>$k("kTermsL").classList.remove("bad"));
+$k("kTerms").addEventListener("change",()=>{$k("kTermsL").classList.remove("bad");K_TYC_AT=$k("kTerms").checked?new Date():null;});
 function kShipOk(){const E=[],nom=kv("k_nom"),tel=kv("k_tel").replace(/\D/g,""),cp=kv("k_cp").replace(/\D/g,""),edo=kv("k_edo");
   if(nom.split(/\s+/).filter(w=>w.length>1).length<2)E.push("k_nom");if(!(tel.length===10||(tel.length===12&&tel.startsWith("52"))))E.push("k_tel");
   if(kv("k_calle").length<4||!/\d|s\/?n/i.test(kv("k_calle")))E.push("k_calle");if(kv("k_col").length<3)E.push("k_col");
@@ -3228,9 +3241,9 @@ function kShipOk(){const E=[],nom=kv("k_nom"),tel=kv("k_tel").replace(/\D/g,""),
   KF.forEach(id=>$k(id).closest(".sf").classList.toggle("bad",E.includes(id)));if(E.includes("k_cp"))kCpHint();return E;}
 function kMsg(p,folio){const t=money(p.total),a=Math.ceil(p.total/2),b=p.total-a,e=kEta(),d={nom:kv("k_nom"),tel:kv("k_tel"),calle:kv("k_calle"),col:kv("k_col"),cp:kv("k_cp"),edo:kv("k_edo"),cd:kv("k_cd"),ref:kv("k_ref")};
   const intro=K.pay==="msi"?`Hola, quiero que me generes un link de Mercado Pago a meses sin intereses por ${t} MXN, ya que quiero esta concha protectora y riñonera.`:`Hola, quiero que fabriques esta concha protectora y riñonera personalizada. Pásame la cuenta para depositar el 50% (${money(a)} MXN) para que inicies, y el resto (${money(b)} MXN) te lo pago cuando termines.`;
-  return `#PEDIDOGEBOXING\n${intro}\n\nFolio: ${folio}\nTotal: ${t} MXN\nEntrega estimada: ${e.txt}\n\nEn la imagen va mi diseño.`+(kv("kObs")?`\nComentarios: ${kv("kObs")}`:"")+(d.nom?`\n\nDATOS DE ENVÍO\n• Recibe: ${d.nom}\n• Teléfono: ${d.tel}\n• Dirección: ${d.calle}, Col. ${d.col}\n• C.P. ${d.cp}, ${d.cd}, ${d.edo}`+(d.ref?`\n• Referencias: ${d.ref}`:""):"\n\nMis datos de envío te los paso por aquí.")+`\n\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`;}
+  return `#PEDIDOGEBOXING\n${intro}\n\nFolio: ${folio}\nTotal: ${t} MXN\nEntrega estimada: ${e.txt}\n\nEn la imagen va mi diseño.`+(kv("kObs")?`\nComentarios: ${kv("kObs")}`:"")+(d.nom?`\n\nDATOS DE ENVÍO\n• Recibe: ${d.nom}\n• Teléfono: ${d.tel}\n• Dirección: ${d.calle}, Col. ${d.col}\n• C.P. ${d.cp}, ${d.cd}, ${d.edo}`+(d.ref?`\n• Referencias: ${d.ref}`:""):"\n\nMis datos de envío te los paso por aquí.")+`\n\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+tycMsg(K_TYC_AT,"mi concha y riñonera son personalizadas y hechas a mano");}
 function svgImg(markup,w,h){return new Promise(res=>{const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="${w}" height="${Math.round(w*h/800)}">${markup}</svg>`,im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);});}
-async function kSheet(folio){const W2=1080,pad=56,c=document.createElement("canvas");c.width=W2;c.height=2000;const x=c.getContext("2d"),font="Barlow, system-ui, sans-serif";
+async function kSheet(folio){const W2=1080,pad=56,c=document.createElement("canvas");c.width=W2;c.height=2700;const x=c.getContext("2d"),font="Barlow, system-ui, sans-serif";
   x.fillStyle="#fff";x.fillRect(0,0,W2,c.height);const lg=$k("logoImg");let y=pad;
   if(lg&&lg.naturalWidth){const h=110,w=lg.naturalWidth*h/lg.naturalHeight;x.drawImage(lg,pad,y,w,h);}
   x.fillStyle="#0b0b0b";x.font=`italic 900 40px ${font}`;x.textAlign="right";x.fillText("CONCHA PROTECTORA",W2-pad,y+48);x.font=`600 24px ${font}`;x.fillStyle="#5f5d58";x.fillText("Y RIÑONERA · "+folio,W2-pad,y+86);x.textAlign="left";
@@ -3254,6 +3267,7 @@ async function kSheet(folio){const W2=1080,pad=56,c=document.createElement("canv
   if(kv("k_nom")){x.fillText("Envío a: "+kv("k_nom")+" · "+kv("k_calle")+", Col. "+kv("k_col"),pad,y);y+=32;x.fillText("C.P. "+kv("k_cp")+", "+kv("k_cd")+", "+kv("k_edo")+" · Tel. "+kv("k_tel"),pad,y);y+=44;}else{x.fillText("Datos de envío: el cliente los manda por WhatsApp.",pad,y);y+=44;}
   x.font=`400 19px ${font}`;x.fillStyle="#5f5d58";x.fillText("Después de pagar, envía tu comprobante por WhatsApp y espera la confirmación del taller GEboxing.",pad,y);y+=28;
   x.fillText("Vista previa: los tonos reales del cuero pueden variar ligeramente. Sin cambios ni devoluciones al confirmar.",pad,y);y+=34;
+  {const tb=x.textBaseline;x.textBaseline="top";y=tycBlock(x,pad,y,W2-pad*2,font,K_TYC_AT,kv("k_nom"),folio,["Mi concha y riñonera son personalizadas y hechas a mano: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía).","La garantía es solo en costuras (3 meses). La despintura del cuero no tiene garantía; los tonos metálicos llegan a despintarse con el uso.","Las fechas de entrega son estimadas y cuentan desde que GEboxing confirma mi pedido."])+8;x.textBaseline=tb;}
   if(typeof drawQR==="function"){x.save();x.textBaseline="top";y=drawQR(x,pad,y-14,W2-pad*2,font)+20;x.restore();}x.font=`700 21px ${font}`;x.fillStyle="#0b0b0b";x.fillText("WhatsApp oficial GEboxing: 351 209 6269",pad,y);y+=pad;
   const o=document.createElement("canvas");o.width=W2;o.height=y;o.getContext("2d").drawImage(c,0,0);return o;}
 async function kBuy(){const err=$k("kErr");err.textContent="";let first=null;
