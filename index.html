@@ -11,7 +11,7 @@
 <style id="etacss">.eta-big{display:grid;gap:3px;margin:10px 0;padding:14px 16px;border-radius:12px;background:#1f7a45;color:#fff;text-align:left}.eta-big small{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.95}.eta-big b{font-family:"Barlow Condensed","Anton",Impact,sans-serif;font-size:1.75rem;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}.eta-big span{font-size:.82rem;opacity:.92}.fin-eta .eta-big{margin:0 0 4px}.fin-eta:not(.slow){padding:0;border:0;background:none}.bb-eta{display:block!important;font-size:.78rem!important;font-weight:800;color:#1f7a45;white-space:nowrap}.bb-eta.slow{color:#1f7a45}@media (max-width:780px){.bb-price{display:flex;flex-direction:column;line-height:1.1}}</style>
 <style id="capcss">.cap-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9995;width:min(520px,calc(100% - 32px));background:#1f7a45;color:#fff;border-radius:14px;padding:14px 40px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:.98rem;line-height:1.35;cursor:pointer;animation:capin .35s ease}.cap-toast[hidden]{display:none}.cap-toast span{position:absolute;right:14px;top:10px;font-size:1.3rem}@keyframes capin{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}#priceLines li.cap{color:#1f7a45;font-weight:800}#priceLines li>span:last-child{white-space:nowrap;padding-left:8px}</style>
 <style id="savecss">.planb.saved{border-color:#1f7a45}.planb.saved h4{color:#1f7a45}</style>
-<style id="cdcss">.wel-cd{margin:12px 0 6px;padding:14px 10px;border-radius:14px;background:#141414;color:#fff;text-align:center}.wel-cd small{display:block;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:6px}.cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cd-row span{display:flex;flex-direction:column;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.95}.cd-row b{font-family:"Barlow Condensed","Anton",Impact,sans-serif;font-size:2.3rem;line-height:1;color:#ff3b55}</style>
+<style id="cdcss">.cz-top{margin:10px 0 4px}.cz-top .cd-row b{font-size:2.6rem}.cz-when{margin:8px 0 0;font-weight:700;font-size:.95rem}.wel-cd{margin:12px 0 6px;padding:14px 10px;border-radius:14px;background:#141414;color:#fff;text-align:center}.wel-cd small{display:block;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:6px}.cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cd-row span{display:flex;flex-direction:column;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.95}.cd-row b{font-family:"Barlow Condensed","Anton",Impact,sans-serif;font-size:2.3rem;line-height:1;color:#ff3b55}</style>
 <style id="cerrcss">.cupo.closed{background:#141414;color:#fff;border-color:#141414}.cupo.closed b,.cupo.closed span{color:#fff}.wel-live.closed{background:#141414;color:#fff}.fin-closed{margin:8px 0;padding:12px 14px;border-radius:10px;background:#141414;color:#fff;font-size:.95rem;line-height:1.35}</style>
 <style id="logocss">.logo-up{display:grid;gap:6px;margin:6px 0 4px}.logo-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px dashed #c8102e;border-radius:12px;background:rgba(200,16,46,.06);cursor:pointer;color:var(--ink)}.logo-btn>span:first-child{font-size:1.8rem}.logo-btn b{display:block;font-size:1.05rem}.logo-btn small{display:block;font-size:.8rem;color:var(--muted,#666)}.logo-bg{font-size:.85rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}</style>
 <style id="estcss">.fin-est{display:grid;gap:6px}.fin-est .estb{font:inherit;font-weight:700;text-align:left;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.fin-est .estb[aria-checked=true]{border-color:#c8102e;background:#c8102e;color:#fff}.fin-est.bad{outline:2px solid #c8102e;outline-offset:2px;border-radius:8px}</style>
@@ -748,6 +748,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </header>
 
   <div class="ship-banner" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" fill="currentColor"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg><span><b>ENVÍO GRATIS</b> a todo México</span></div>
+  <div class="wel-cd cz-top" id="czTop" hidden><small>🔒 Pedidos cerrados · Abrimos pedidos en</small><div class="cd-row"><span><b id="tcD">0</b>días</span><span><b id="tcH">00</b>horas</span><span><b id="tcM">00</b>min</span><span><b id="tcS">00</b>seg</span></div><p class="cz-when" id="czWhen"></p></div>
   <nav class="tabs" aria-label="Secciones">
     <a class="tab" href="#inicio" data-v="inicio">Inicio</a>
     <a class="tab" href="#disenador" data-v="disenador">Diseñar</a>
@@ -1201,7 +1202,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 14 dic 2026 · 12:25 p. m.</p>
+<p class="ver" id="siteVer">Versión: 14 dic 2026 · 1:10 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,190</b><span class="bb-eta" id="bbEta"></span></div>
@@ -3015,7 +3016,7 @@ setTimeout(()=>{openOrderFromLink().catch(()=>{});},50);
   window.openWel=(fromBuy)=>{open();if(fromBuy&&bloqueado())$("#welWk").innerHTML=`<b>Todavía no podemos tomar tu pedido.</b> Ya llenamos los lugares de las próximas ${+(SITE.cerrada.semanas||3)} semanas. Abrimos el ${abreTxt()}.`;};
   if(CZ&&SITE.cerrada.bloquear){const tick=()=>{const p=cdParts();if(!p){location.reload();return;}const z=n=>String(n).padStart(2,"0");
       $("#cdD").textContent=p.d;$("#cdH").textContent=z(p.h);$("#cdM").textContent=z(p.m);$("#cdS").textContent=z(p.s);
-      const cs=document.getElementById("cupoCd");if(cs)cs.textContent=`${p.d} días ${z(p.h)}:${z(p.m)}:${z(p.s)}`;};tick();setInterval(tick,1000);}
+      const cs=document.getElementById("cupoCd");if(cs)cs.textContent=`${p.d} días ${z(p.h)}:${z(p.m)}:${z(p.s)}`;const tp=document.getElementById("czTop");if(tp){if(tp.hidden){tp.hidden=false;$("#czWhen").textContent="El "+abreTxt()+" · puedes seguir diseñando y guardar tus hojas";}$("#tcD").textContent=p.d;$("#tcH").textContent=z(p.h);$("#tcM").textContent=z(p.m);$("#tcS").textContent=z(p.s);}};tick();setInterval(tick,1000);}
   $("#welX").addEventListener("click",close);$("#welIn").addEventListener("click",close);
   $("#welGo").addEventListener("click",()=>{close();if(typeof enterSound==="function")enterSound();});
   $("#welModal").addEventListener("click",e=>{if(e.target.id==="welModal")close();});
