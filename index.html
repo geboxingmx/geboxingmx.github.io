@@ -550,7 +550,7 @@ button.mcard{font:inherit;width:100%;text-align:left;cursor:pointer;color:inheri
 .snote{margin:0;font-size:.78rem;color:var(--muted);line-height:1.35}
 .snote.warn{color:var(--accent);font-weight:600}
 .stamp-note.warn{color:#9a6a00;font-weight:600}
-.promo{margin:10px 0 4px;display:grid;gap:6px}.promo label{font-weight:700;font-size:.9rem}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:9px 10px;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
+.promo{margin:12px 0 6px;display:grid;gap:8px;border:2px dashed #c8102e;border-radius:12px;padding:12px;background:#fff6f6}.promo label{font-weight:800;font-size:1rem;color:#c8102e}.promo-btn{border:0;border-radius:8px;padding:10px 14px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.promo-btn.on{background:#555}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:10px 10px;background:#fff;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
 .stamp-sheet{display:flex;flex-direction:column;gap:7px;max-height:70%;overflow-y:auto;padding:9px}
 .stamp-sheet>*{flex:none}
 .stamp-sheet .srow input[type=text]{flex:1 1 0}
@@ -905,7 +905,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
           <div class="price-main"><span class="price-lbl">Presupuesto final del diseño</span><span class="price-num" id="priceNum">$2,290</span><span class="price-cur">MXN</span></div>
           <ul class="price-lines" id="priceLines"></ul>
           <p class="price-ship">Envío gratis a todo México</p>
-          <div class="promo"><label for="promoIn">¿Tienes código de descuento?</label><div class="promo-row"><input id="promoIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Escribe tu código"><button class="act sm" id="promoBtn" type="button">Aplicar</button></div><p class="promo-msg" id="promoMsg" role="status"></p></div>
+          <div class="promo"><label for="promoIn">🏷️ ¿Tienes código de descuento?</label><div class="promo-row"><input class="promoIn" id="promoIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Escribe tu código aquí"><button class="promo-btn" type="button">Aplicar código</button></div><p class="promo-msg" role="status"></p></div>
           <p class="price-eta" id="priceEta"></p>
           <button class="act info-btn" id="infoBtn" type="button">Más información importante</button>
         </section>
@@ -1096,6 +1096,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       <label class="fin-lbl" for="obs">¿Tienes alguna observación? Escríbela aquí</label>
       <textarea id="obs" rows="3" maxlength="500" placeholder="Por ejemplo: quiero el nombre un poco más arriba."></textarea>
       <p class="fin-small">Revisa con calma tu hoja de diseño. Si quieres cambiar algo, toca <b>Seguir editando</b>.</p>
+      <div class="promo"><label for="promoInF">🏷️ ¿Tienes código de descuento?</label><div class="promo-row"><input class="promoIn" id="promoInF" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Escribe tu código aquí"><button class="promo-btn" type="button">Aplicar código</button></div><p class="promo-msg" role="status"></p></div>
       <div class="fin-ok">
         <label class="terms full"><input type="checkbox" id="s_terms"> <span>Acepto los <button type="button" class="tlink" id="openTerms">términos y condiciones</button> (precios, tiempos de entrega, garantías y envíos). Entiendo que <b>al confirmar mi diseño ya no hay cambios ni devoluciones</b>.</span></label>
         <p class="met-warn" id="metWarn" hidden>⚠️ Entiendo que los <b>tonos metálicos, en cualquier zona del guante, llegan a despintarse con el uso</b>; es normal en estos tonos y <b>no tiene garantía</b>. Al aceptar los términos lo aceptas.</p>
@@ -1203,7 +1204,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 22 dic 2026 · 1:45 p. m.</p>
+<p class="ver" id="siteVer">Versión: 22 dic 2026 · 1:35 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -2599,16 +2600,19 @@ const FIN_ATT=`Muy importante: tu diseño será <b>revisado y verificado por el 
 const FIN_ATT_PROMO=`Muy importante: tu diseño será <b>revisado y verificado por el equipo de GEboxing</b> antes de pasar a fabricación. Como usaste un <b>código de descuento</b>, al tocar <b>Comprar ahora</b> tus hojas se envían al WhatsApp de tu asesor, quien te atenderá y te dará los datos de pago de GEboxing.`;
 const promoNorm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 async function promoHash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){return "";}}
-function promoRefresh(){const m=document.getElementById("promoMsg"),b=document.getElementById("promoBtn"),i=document.getElementById("promoIn");if(!m)return;
-  if(PROMO){m.className="promo-msg ok";m.textContent=`✅ Código ${PROMO.code} aplicado: −${money(PROMO.desc)}. Tu pedido lo atenderá tu asesor por WhatsApp.`;b.textContent="Quitar";i.value=PROMO.code;i.disabled=true;}
-  else{b.textContent="Aplicar";i.disabled=false;}
-  try{renderPrice();}catch(e){}try{summary();}catch(e){}}
-async function promoApply(t,silent){const c=promoNorm(t),m=document.getElementById("promoMsg");if(!c){if(!silent&&m){m.className="promo-msg bad";m.textContent="Escribe tu código.";}return false;}
+function promoMsg(cls,t){document.querySelectorAll(".promo-msg").forEach(m=>{m.className="promo-msg "+cls;m.textContent=t;});}
+function promoRefresh(){
+  document.querySelectorAll(".promo").forEach(w=>{const b=w.querySelector(".promo-btn"),i=w.querySelector(".promoIn");
+    if(PROMO){b.textContent="Quitar";b.classList.add("on");i.value=PROMO.code;i.disabled=true;}else{b.textContent="Aplicar código";b.classList.remove("on");i.disabled=false;}});
+  if(PROMO)promoMsg("ok",`✅ Código ${PROMO.code} aplicado: −${money(PROMO.desc)}. Tu pedido lo atenderá tu asesor por WhatsApp.`);
+  try{renderPrice();}catch(e){}try{summary();}catch(e){}
+  try{if(!$("#finModal").hidden){$("#finWaLbl").textContent=PROMO?"WhatsApp de tu asesor:":"WhatsApp oficial GEboxing:";$("#finAtt").innerHTML=PROMO?FIN_ATT_PROMO:FIN_ATT;$("#finWa").textContent=waPretty(waTo());refreshFinal();const l=waLink(waTo());if(l)$("#finWaLink").href=l;}}catch(e){}}
+async function promoApply(t,silent){const c=promoNorm(t);if(!c){if(!silent)promoMsg("bad","Escribe tu código.");return false;}
   const P=PROMOS[await promoHash(c)];
-  if(!P||(P.hasta&&Date.now()>new Date(P.hasta).getTime())){PROMO=null;if(!silent&&m){m.className="promo-msg bad";m.textContent=P?"Este código ya venció.":"Código no válido. Revisa que esté bien escrito.";}promoRefresh();return false;}
+  if(!P||(P.hasta&&Date.now()>new Date(P.hasta).getTime())){PROMO=null;promoRefresh();if(!silent)promoMsg("bad",P?"Este código ya venció.":"Código no válido. Revisa que esté bien escrito.");return false;}
   PROMO={code:c,desc:P.desc,wa:P.wa};try{sessionStorage.setItem("gebx_promo",c);}catch(e){}promoRefresh();return true;}
-document.addEventListener("click",e=>{if(e.target.id!=="promoBtn")return;if(PROMO){PROMO=null;try{sessionStorage.removeItem("gebx_promo");}catch(_){}const m=document.getElementById("promoMsg");m.className="promo-msg";m.textContent="";promoRefresh();}else promoApply(document.getElementById("promoIn").value);});
-document.addEventListener("keydown",e=>{if(e.target.id==="promoIn"&&e.key==="Enter"){e.preventDefault();promoApply(e.target.value);}});
+document.addEventListener("click",e=>{const b=e.target.closest(".promo-btn");if(!b)return;if(PROMO){PROMO=null;try{sessionStorage.removeItem("gebx_promo");}catch(_){}promoMsg("","");promoRefresh();}else promoApply(b.closest(".promo").querySelector(".promoIn").value);});
+document.addEventListener("keydown",e=>{if(e.target.classList&&e.target.classList.contains("promoIn")&&e.key==="Enter"){e.preventDefault();promoApply(e.target.value);}});
 setTimeout(()=>{try{const u=new URLSearchParams(location.search).get("codigo");const c=u||sessionStorage.getItem("gebx_promo");if(c)promoApply(c,!u);}catch(e){}},300);
 function waPretty(n){const d=String(n||"").replace(/\D/g,"");if(d.length===10)return d.replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3");if(d.length===12&&d.startsWith("52"))return "+52 "+d.slice(2).replace(/(\d{2})(\d{4})(\d{4})/,"$1 $2 $3");return n||"";}
 /* entrega estimada: sin estampado 5–12 días, con estampado 16–22 días */
