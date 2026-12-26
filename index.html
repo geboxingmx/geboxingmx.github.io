@@ -550,7 +550,7 @@ button.mcard{font:inherit;width:100%;text-align:left;cursor:pointer;color:inheri
 .snote{margin:0;font-size:.78rem;color:var(--muted);line-height:1.35}
 .snote.warn{color:var(--accent);font-weight:600}
 .stamp-note.warn{color:#9a6a00;font-weight:600}
-.promo{margin:12px 0 6px;display:grid;gap:8px;border:2px dashed #c8102e;border-radius:12px;padding:12px;background:#fff6f6}.promo label{font-weight:800;font-size:1rem;color:#c8102e}.promo-btn{border:0;border-radius:8px;padding:10px 14px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.promo-btn.on{background:#555}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:10px 10px;background:#fff;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .st-prev{display:block;width:100%;max-width:420px;margin:10px 0 4px}.st-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}.st-sw{width:34px;height:34px;border-radius:50%;border:2px solid #cfcdc8;cursor:pointer;padding:0}.st-sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}.st-lbl{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:8px}.st-old{text-decoration:line-through;opacity:.6;font-weight:600} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
+.promo{margin:12px 0 6px;display:grid;gap:8px;border:2px dashed #c8102e;border-radius:12px;padding:12px;background:#fff6f6}.promo label{font-weight:800;font-size:1rem;color:#c8102e}.promo-btn{border:0;border-radius:8px;padding:10px 14px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.promo-btn.on{background:#555}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:10px 10px;background:#fff;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .st-cta{display:block;width:100%;margin:10px 0 4px;padding:12px 14px;border-radius:10px;border:2px solid #c8102e;background:#fff6f6;color:#c8102e;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;text-align:left}.st-cta.on{border-color:#1f7a45;background:#f1f8f3;color:#1f7a45}.st-sec{border:2px solid #c8102e;border-radius:14px;padding:12px;background:#fff6f6} .st-prev{display:block;width:100%;max-width:420px;margin:10px 0 4px}.st-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}.st-sw{width:34px;height:34px;border-radius:50%;border:2px solid #cfcdc8;cursor:pointer;padding:0}.st-sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}.st-lbl{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:8px}.st-old{text-decoration:line-through;opacity:.6;font-weight:600} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
 .stamp-sheet{display:flex;flex-direction:column;gap:7px;max-height:70%;overflow-y:auto;padding:9px}
 .stamp-sheet>*{flex:none}
 .stamp-sheet .srow input[type=text]{flex:1 1 0}
@@ -784,8 +784,9 @@ body.sheet-on .buybar{transform:translateY(115%)}
     <button type="button" data-go="mdt" data-st="modelo"><i>2</i>Modelo</button>
     <button type="button" data-go="ozt" data-st="onzas"><i>3</i>Onzas</button>
     <button type="button" data-go="rlt" data-st="relleno"><i>4</i>Relleno</button>
-    <button type="button" data-go="colt" data-st="colores"><i>5</i>Colores</button>
-    <button type="button" data-go="buy" data-st="comprar"><i>6</i>Comprar</button>
+    <button type="button" data-go="stt" data-st="straps"><i>5</i>Straps</button>
+    <button type="button" data-go="colt" data-st="colores"><i>6</i>Colores</button>
+    <button type="button" data-go="buy" data-st="comprar"><i>7</i>Comprar</button>
   </nav>
   <section class="presets" aria-labelledby="prT">
     <div class="pr-head"><h2 id="prT">Empieza con un diseño listo</h2><span class="pr-sub">Del más económico al más completo · tócalo y cambia lo que quieras</span></div>
@@ -837,8 +838,8 @@ body.sheet-on .buybar{transform:translateY(115%)}
     <p class="stamp-help" id="palmaNote"></p>
   </section>
 
-  <section class="oz" aria-labelledby="stt">
-    <div class="oz-head"><h2 id="stt">Straps</h2><span class="pr-sub">Te llegan junto con tus guantes</span></div>
+  <section class="oz st-sec" aria-labelledby="stt">
+    <div class="oz-head"><h2 id="stt">🥊 Straps personalizados</h2><span class="pr-sub">$290 con tus guantes (normal $400)</span></div>
     <div id="strapsBox"></div>
   </section>
 
@@ -916,6 +917,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
           <div class="price-main"><span class="price-lbl">Presupuesto final del diseño</span><span class="price-num" id="priceNum">$2,290</span><span class="price-cur">MXN</span></div>
           <ul class="price-lines" id="priceLines"></ul>
           <p class="price-ship">Envío gratis a todo México</p>
+          <button class="st-cta" id="stCta" type="button"></button>
           <p class="price-eta" id="priceEta"></p>
           <button class="act info-btn" id="infoBtn" type="button">Más información importante</button>
         </section>
@@ -1213,7 +1215,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 26 dic 2026 · 10:10 a. m.</p>
+<p class="ver" id="siteVer">Versión: 26 dic 2026 · 10:25 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -2539,7 +2541,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-palma]");i
 setTimeout(renderPalma,0);
 function strapSVG(){const lb=STRAPS.lab,lf=lb==="dorada"?"#d9b23c":lb==="blanca"?"#f4f1ea":"#141414",lt=lb==="negra"?"#f4f1ea":"#141414";
   return `<svg class="st-prev" viewBox="0 0 420 70" role="img" aria-label="Vista previa del strap"><rect x="3" y="6" width="414" height="58" rx="14" fill="${STRAPS.rib}" stroke="#00000033"/><rect x="12" y="14" width="396" height="42" rx="8" fill="${STRAPS.body}" stroke="#00000030"/><rect x="318" y="14" width="90" height="42" rx="8" fill="#0c0c0c"/><text x="363" y="39" font-size="9" fill="#8a8a8a" text-anchor="middle" font-family="sans-serif">felpa velcro</text><rect x="150" y="20" width="92" height="30" rx="2" fill="${lf}" stroke="#00000055"/><text x="196" y="40" font-size="15" font-style="italic" font-family="Georgia,serif" fill="${lt}" text-anchor="middle">GEboxing</text></svg>`;}
-function renderStraps(){const b=document.getElementById("strapsBox");if(!b)return;
+function renderStraps(){const b=document.getElementById("strapsBox");if(!b)return;{const c=document.getElementById("stCta");if(c){c.classList.toggle("on",STRAPS.on);c.innerHTML=STRAPS.on?`✅ Straps personalizados agregados (+${money(STRAPS_PRICE)}) · toca para cambiar colores`:`🥊 Agrega tus straps personalizados por ${money(STRAPS_PRICE)} <span class="st-old">${money(STRAPS_NORMAL)}</span> · toca aquí`;}}
   const sw=(k)=>PALETTE.map(c=>`<button type="button" class="st-sw" data-stc="${k}" data-v="${c}" style="background:${c}" title="${colorName(c)}" aria-label="${colorName(c)}" aria-pressed="${STRAPS[k]===c}"></button>`).join("");
   b.innerHTML=`<div class="wforms"><button type="button" class="wf" data-st="0" aria-pressed="${!STRAPS.on}">Sin straps</button><button type="button" class="wf" data-st="1" aria-pressed="${STRAPS.on}">Agregar straps <small><span class="st-old">${money(STRAPS_NORMAL)}</span> +${money(STRAPS_PRICE)}</small></button></div>`+
   (STRAPS.on?strapSVG()+`<span class="st-lbl">Ribetes: ${colorName(STRAPS.rib)}</span><div class="st-row">${sw("rib")}</div><span class="st-lbl">Cuerpo: ${colorName(STRAPS.body)}</span><div class="st-row">${sw("body")}</div><span class="st-lbl">Etiqueta</span><div class="wforms">${Object.keys(ST_LABS).map(k=>`<button type="button" class="wf" data-stl="${k}" aria-pressed="${STRAPS.lab===k}">${ST_LABS[k]}</button>`).join("")}</div>`:"")+
@@ -2548,6 +2550,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("#strapsBox butto
   if(b.dataset.st!==undefined)STRAPS.on=b.dataset.st==="1";else if(b.dataset.stc)STRAPS[b.dataset.stc]=b.dataset.v;else if(b.dataset.stl)STRAPS.lab=b.dataset.stl;else return;
   renderStraps();try{renderPrice();summary();snip();}catch(_){}});
 setTimeout(renderStraps,0);
+document.addEventListener("click",e=>{if(!e.target.closest("#stCta"))return;if(!STRAPS.on){STRAPS.on=true;renderStraps();try{renderPrice();summary();snip();}catch(_){}}
+  const h=document.getElementById("stt");if(h)h.closest("section").scrollIntoView({behavior:"smooth",block:"center"});});
 function renderRellenos(){
   if(!rellenoOk(relleno))relleno=gtype==="pelea"?"pelea":"base";
   const box=document.getElementById("rellenos");if(!box)return;
