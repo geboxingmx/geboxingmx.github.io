@@ -550,7 +550,7 @@ button.mcard{font:inherit;width:100%;text-align:left;cursor:pointer;color:inheri
 .snote{margin:0;font-size:.78rem;color:var(--muted);line-height:1.35}
 .snote.warn{color:var(--accent);font-weight:600}
 .stamp-note.warn{color:#9a6a00;font-weight:600}
-.promo{margin:12px 0 6px;display:grid;gap:8px;border:2px dashed #c8102e;border-radius:12px;padding:12px;background:#fff6f6}.promo label{font-weight:800;font-size:1rem;color:#c8102e}.promo-btn{border:0;border-radius:8px;padding:10px 14px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.promo-btn.on{background:#555}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:10px 10px;background:#fff;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
+.promo{margin:12px 0 6px;display:grid;gap:8px;border:2px dashed #c8102e;border-radius:12px;padding:12px;background:#fff6f6}.promo label{font-weight:800;font-size:1rem;color:#c8102e}.promo-btn{border:0;border-radius:8px;padding:10px 14px;background:#c8102e;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.promo-btn.on{background:#555}.promo-row{display:flex;gap:6px}.promo-row input{flex:1;min-width:0;padding:10px 10px;background:#fff;border:1px solid #bbb;border-radius:8px;font:inherit;text-transform:uppercase;letter-spacing:.04em}.promo-msg{margin:0;font-size:.85rem;font-weight:600}.promo-msg.ok{color:#1f7a45}.promo-msg.bad{color:#c8102e} .st-prev{display:block;width:100%;max-width:420px;margin:10px 0 4px}.st-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}.st-sw{width:34px;height:34px;border-radius:50%;border:2px solid #cfcdc8;cursor:pointer;padding:0}.st-sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}.st-lbl{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:8px}.st-old{text-decoration:line-through;opacity:.6;font-weight:600} .gb-box{border:1px solid #c9a227;border-radius:10px;padding:8px 10px;background:rgba(201,162,39,.08);display:grid;gap:6px}.gb-t{margin:0;font-size:.85rem;line-height:1.35}.gb-row{display:flex;flex-wrap:wrap;gap:6px} .stamp-note{margin:0;font-size:.88rem;color:var(--muted)}
 .stamp-sheet{display:flex;flex-direction:column;gap:7px;max-height:70%;overflow-y:auto;padding:9px}
 .stamp-sheet>*{flex:none}
 .stamp-sheet .srow input[type=text]{flex:1 1 0}
@@ -835,6 +835,11 @@ body.sheet-on .buybar{transform:translateY(115%)}
     <div class="oz-head"><h2 id="pmt">Palma</h2><span class="pr-sub">Elige el soporte de la palma</span></div>
     <div class="wforms" id="palmaOpts" role="radiogroup" aria-labelledby="pmt"></div>
     <p class="stamp-help" id="palmaNote"></p>
+  </section>
+
+  <section class="oz" aria-labelledby="stt">
+    <div class="oz-head"><h2 id="stt">Straps</h2><span class="pr-sub">Te llegan junto con tus guantes</span></div>
+    <div id="strapsBox"></div>
   </section>
 
   <div class="col-head"><h2 id="colt">Colores de tus guantes</h2></div>
@@ -1208,7 +1213,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 26 dic 2026 · 9:40 a. m.</p>
+<p class="ver" id="siteVer">Versión: 26 dic 2026 · 10:10 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1558,7 +1563,15 @@ function floaterNoise(w,h){if(FNC&&FNC.w===w&&FNC.h===h)return FNC.a;const a=new
 /* muñeca triple (solo agujeta): 3 franjas acolchadas */
 /* Palma extra soporte: más acolchado (relleno Delcron siliconizado), sobresale ~1.5 cm. +$100 */
 let palmaX=false;const PALMA_EXTRA=100,PALMA_NAME="Palma extra soporte (relleno Delcron siliconizado)";
+/* Straps personalizados: $400 normales, $290 en la compra de guantes. Ribetes y cuerpo de color; felpa del velcro fija; sin nombre ni logo */
+const STRAPS={on:false,rib:"#c8102e",body:"#111111",lab:"dorada"},STRAPS_PRICE=290,STRAPS_NORMAL=400,ST_LABS={dorada:"Dorada",blanca:"Blanca",negra:"Negra"};
 let wristTriple=false,WCOL=null;const noteSeen={triple:false,cruces:false};
+/* palma extra soporte (agujeta): dos cojines acolchados a los lados de la agujeta */
+let PXR=null;
+function palmRows(){if(PXR&&PXR.zm===zmap)return PXR;const mk=()=>({l:new Int16Array(H).fill(-1),r:new Int16Array(H).fill(-1)}),o={zm:zmap,4:mk(),5:mk(),bot:0,top:H};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=zmap[y*W+x];if(z===4||z===5){const q=o[z];if(q.l[y]<0)q.l[y]=x;q.r[y]=x;if(y>o.bot)o.bot=y;if(y<o.top)o.top=y;}}
+  const sm=(src)=>{const t=new Float32Array(H);for(let y=0;y<H;y++){let n=0,v=0;for(let k=-9;k<=9;k++){const q=src[y+k];if(q>=0){v+=q;n++;}}t[y]=n?v/n:-1;}return t;};
+  o.o4=sm(o[4].l);o.o5=sm(o[5].r);PXR=o;return o;}
 function wristCols(){if(WCOL&&WCOL.zm===zmap)return WCOL;const top=new Int16Array(W).fill(-1),bot=new Int16Array(W).fill(-1);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(zmap[y*W+x]===2){if(top[x]<0)top[x]=y;bot[x]=y;}
   const sm=a=>{const o=new Int16Array(W);for(let x=0;x<W;x++){let s=0,n=0;for(let k=-6;k<=6;k++){const v=a[x+k];if(v>=0){s+=v;n++;}}o[x]=n?Math.round(s/n):-1;}return o;};
@@ -1635,6 +1648,7 @@ function draw(){
   const FN=floaterNoise(W,H),VNA=Object.values(vip).some(Boolean)?viperNoise(W,H):null;
   for(const k in M.fixed)rgb[k]=hex(M.fixed[k]);
   const hl=flash>0?current:-1;
+  const PX=model==="agujeta"&&palmaX&&zmap?palmRows():null;
   const WC=model==="agujeta"&&wristTriple&&zmap?wristCols():null,TM=model==="agujeta"&&crossN&&TPL&&zmap;
   const crgb=crossCols.map(c=>hex(base(c))),cmet=crossCols.map(isMetal);
   const RP=REAL?realPrep():null;
@@ -1650,6 +1664,11 @@ function draw(){
         if(u3>.3&&u3<2.7&&(u<.06||u>.94))m*=.35;
         if(u3>.3&&u3<2.7&&Math.abs(u-.09)<.012&&(x%8)<5)st=Math.max(st,.75);
       }}
+      if(PX&&(z===4||z===5)){const x=i%W,y=(i/W)|0,q=PX[z],a=q.l[y],b2=q.r[y],y0=PX.top+(PX.bot-PX.top)*.5,y1=PX.bot-10;
+        if(a>=0&&y>y0&&y<y1&&b2-a>30){const gr=Math.min(1,(y-y0)/110),wd=40+34*gr,e0=z===4?PX.o4[y]+5:PX.o5[y]-5-wd,e1=e0+wd,u=(x-e0)/wd,ve=Math.min(1,(y-y0)/55,(y1-y)/14);
+          if(u>=0&&u<=1){const bp=Math.pow(Math.sin(Math.PI*u),.6)*ve;m=m*(1-ve*.62)+m*ve*(.34+.95*bp);wh=Math.max(wh,Math.max(0,1-Math.abs(u-(z===4?.36:.64))/.15)*.42*ve);if(u<.05||u>.95)m*=1-.45*ve;}
+          else{const dd=z===4?x-e1:e0-x;if(dd>3&&dd<5.2&&(y%8)<5)st=Math.max(st,.8);if(dd>7&&dd<9.2&&(y%8)<5)st=Math.max(st,.8);}
+        }}
       if(mz){ // piel metálica: brillo del mismo color, más contraste
         const k=.22+Math.pow(m,3)*.55,sp=Math.min(1.4,Math.pow(s,1.7)*4.5);
         r=c[0]*k+sp*(c[0]*1.05+95);g=c[1]*k+sp*(c[1]*1.05+90);b=c[2]*k+sp*(c[2]*1.05+80);
@@ -1824,8 +1843,8 @@ let PROMO=null;
 function price(){const v=model==="velcro"?VELCRO:0,s=(IMG||ORDER_LOGO)?STAMP:0,vals=ZONES.filter(z=>!z.label&&!z.only&&z.name!=="Ribetes").map(z=>colors[z.id]);
   const m=(vals.some(c=>isMetal(c)&&!isFloater(c))||(model==="agujeta"&&crossN&&crossCols.some(isMetalP)))?METAL_EXTRA:0,f=vals.some(c=>isFloater(c)||isPearl(c))?FLOATER_EXTRA:0;const w3=model==="agujeta"&&wristTriple?TRIPLE_EXTRA:0,cx=model==="agujeta"&&crossN?CROSS_EXTRA:0;
   const r=(typeof relleno==="string"&&RELLENOS[relleno])?RELLENOS[relleno].x:0;
-  const vp=hasViper()?VIPER_EXTRA:0,cr=vals.some(isCroc)?CROC_EXTRA:0,px=palmaX?PALMA_EXTRA:0;
-  const pd=PROMO?PROMO.desc:0,fg=m&&f?f:0,raw=BASE+v+s+m+f+w3+cx+r+vp+cr+px-fg-pd,capTo=down90(PRICE_CAP_RAW-pd);let total=down90(raw),cap=0;if(total>PRICE_CAP-pd){cap=raw-capTo;total=capTo;}return{total,v,s,m,f,fg,w3,cx,r,vp,cr,px,pd,capTo,rd:cap?0:raw-total,cap};}
+  const vp=hasViper()?VIPER_EXTRA:0,cr=vals.some(isCroc)?CROC_EXTRA:0,px=palmaX?PALMA_EXTRA:0,st=STRAPS.on?STRAPS_PRICE:0;
+  const pd=PROMO?PROMO.desc:0,fg=m&&f?f:0,raw0=BASE+v+s+m+f+w3+cx+r+vp+cr+px-fg-pd,raw=raw0+st;let capTo=down90(PRICE_CAP_RAW-pd),total=down90(raw),cap=0;if(down90(raw0)>PRICE_CAP-pd){total=capTo=down90(capTo+st);cap=raw-total;}return{total,v,s,m,f,fg,w3,cx,r,vp,cr,px,st,pd,capTo,rd:cap?0:raw-total,cap};}
 /* el precio final siempre termina en 90: si no, se baja con un descuento para el cliente (nunca se sube) */
 function down90(raw){return raw%100===90?raw:Math.floor((raw-90)/100)*100+90;}
 function renderPrice(){const p=price();$("#priceNum").textContent=money(p.total);{const bb=document.getElementById("bbTotal");if(bb)bb.textContent=money(p.total);}
@@ -1839,6 +1858,7 @@ function renderPrice(){const p=price();$("#priceNum").textContent=money(p.total)
     (p.cx?`<li><span>Muñeca modelo Cruces (5 cruces)</span><span>+${money(p.cx)}</span></li>`:"")+
     (p.r?`<li><span>Relleno ${RELLENOS[relleno].name}</span><span>+${money(p.r)}</span></li>`:"")+
     (p.px?`<li><span>Palma extra soporte</span><span>+${money(p.px)}</span></li>`:"")+
+    (p.st?`<li><span>Straps personalizados <small>(normal ${money(STRAPS_NORMAL)})</small></span><span>+${money(p.st)}</span></li>`:"")+
     (p.vp?`<li><span>Edición Fantasma Exótica (piel de pitón)</span><span>+${money(p.vp)}</span></li>`:"")+
     (p.pd?`<li class="rd disc"><span>🏷️ Código ${PROMO.code}</span><span>−${money(p.pd)}</span></li>`:"")+
     (p.rd?`<li class="rd disc"><span>🎁 Descuento especial en este modelo</span><span>−${money(p.rd)}</span></li>`:"")+
@@ -2401,7 +2421,7 @@ let PD=-1e9;document.addEventListener("pointerdown",()=>{PD=performance.now();},
 /* enlace del pedido: el mensaje de WhatsApp lleva un link que abre las 2 hojas tal cual */
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
-function orderLink(){const o={v:1,f:FOLIO,d:ORDER_DATE||Date.now(),t:gtype,m:model,o:oz,r:relleno,c:colors,px:palmaX?1:0,w:wristTriple?1:0,x:crossN,xc:crossCols,p:PAY,ob:($("#obs").value||"").trim()};
+function orderLink(){const o={v:1,f:FOLIO,d:ORDER_DATE||Date.now(),t:gtype,m:model,o:oz,r:relleno,c:colors,px:palmaX?1:0,st:STRAPS.on?[STRAPS.rib,STRAPS.body,STRAPS.lab]:0,w:wristTriple?1:0,x:crossN,xc:crossCols,p:PAY,ob:($("#obs").value||"").trim()};
   if(IMG&&IMG.isText)o.s={s:txt.s,s2:txt.s2,f:txt.f,c:txt.c,caps:txt.caps,tall:txt.tall,ip:imgPos?{a:imgPos.a,x:Math.round(imgPos.x),y:Math.round(imgPos.y)}:null,sc:Math.round(imgScale*1000)/1000};
   if(LOGO)o.lg=LOGO.name||"logo";o.gb=GB.on?(GB.col==="cromo"?2:1):0;
   return location.origin+location.pathname+"#pedido="+b64e(JSON.stringify(o));}
@@ -2416,7 +2436,7 @@ async function openOrderFromLink(){const m=location.hash.match(/^#pedido=([A-Za-
   const wait=()=>new Promise(r=>{const k=()=>{if(zmap&&art&&SH&&(!o.x||TPL)&&Object.values(LABELS).every(l=>l.img&&l.img.complete))r();else setTimeout(k,150);};k();});
   await wait();
   FOLIO=o.f||FOLIO;ORDER_DATE=o.d||0;ORDER_LOGO=o.lg||"";if(o.gb!==undefined){GB.on=o.gb!==0;GB.col=o.gb===2?"cromo":"oro";}
-  if(o.t&&TYPES[o.t])setType(o.t);if(o.o){oz=o.o;renderOz();}if(o.r&&RELLENOS[o.r]){relleno=o.r;renderRellenos();}palmaX=!!o.px;renderPalma();
+  if(o.t&&TYPES[o.t])setType(o.t);if(o.o){oz=o.o;renderOz();}if(o.r&&RELLENOS[o.r]){relleno=o.r;renderRellenos();}palmaX=!!o.px;renderPalma();STRAPS.on=Array.isArray(o.st);if(STRAPS.on){STRAPS.rib=o.st[0]||STRAPS.rib;STRAPS.body=o.st[1]||STRAPS.body;STRAPS.lab=ST_LABS[o.st[2]]?o.st[2]:"dorada";}renderStraps();
   Object.assign(colors,o.c||{});if(model==="velcro"&&o.c&&o.c[2]&&!o.c[12])colors[12]=o.c[2];wristTriple=!!o.w;crossN=o.x||0;if(Array.isArray(o.xc))crossCols=o.xc.slice();PAY=o.p||"";
   $("#obs").value=o.ob||"";IMG=null;imgPos=null;
   if(o.s){Object.assign(txt,{s:o.s.s||"",s2:o.s.s2||"",f:o.s.f||txt.f,c:o.s.c||txt.c,caps:o.s.caps!==false,tall:o.s.tall||txt.tall});try{await makeTextImg();}catch(e){}
@@ -2514,9 +2534,20 @@ const rellenoOk=k=>RELLENOS[k]&&RELLENOS[k].uses.includes(gtype);
 const palmaBtns=()=>`<button type="button" class="wf" data-palma="0" role="radio" aria-pressed="${!palmaX}" aria-checked="${!palmaX}">Palma normal</button><button type="button" class="wf" data-palma="1" role="radio" aria-pressed="${palmaX}" aria-checked="${palmaX}">Palma extra soporte <small>+${money(PALMA_EXTRA)}</small></button>`;
 const PALMA_TXT="Palma extra soporte: lleva relleno de Delcron siliconizado, con más acolchado de lo normal (sobresale aprox. 1.5 cm más). Da más soporte en la palma.";
 function renderPalma(){const b=document.getElementById("palmaOpts");if(b)b.innerHTML=palmaBtns();const n=document.getElementById("palmaNote");if(n)n.textContent=palmaX?"✅ "+PALMA_TXT:PALMA_TXT;}
-function setPalma(v){palmaX=!!v;renderPalma();try{renderPrice();summary();snip();}catch(e){}}
+function setPalma(v){palmaX=!!v;renderPalma();try{draw();renderPrice();summary();snip();}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-palma]");if(!b)return;setPalma(b.dataset.palma==="1");if(b.closest("#swatches"))try{fillSheet();}catch(_){}});
 setTimeout(renderPalma,0);
+function strapSVG(){const lb=STRAPS.lab,lf=lb==="dorada"?"#d9b23c":lb==="blanca"?"#f4f1ea":"#141414",lt=lb==="negra"?"#f4f1ea":"#141414";
+  return `<svg class="st-prev" viewBox="0 0 420 70" role="img" aria-label="Vista previa del strap"><rect x="3" y="6" width="414" height="58" rx="14" fill="${STRAPS.rib}" stroke="#00000033"/><rect x="12" y="14" width="396" height="42" rx="8" fill="${STRAPS.body}" stroke="#00000030"/><rect x="318" y="14" width="90" height="42" rx="8" fill="#0c0c0c"/><text x="363" y="39" font-size="9" fill="#8a8a8a" text-anchor="middle" font-family="sans-serif">felpa velcro</text><rect x="150" y="20" width="92" height="30" rx="2" fill="${lf}" stroke="#00000055"/><text x="196" y="40" font-size="15" font-style="italic" font-family="Georgia,serif" fill="${lt}" text-anchor="middle">GEboxing</text></svg>`;}
+function renderStraps(){const b=document.getElementById("strapsBox");if(!b)return;
+  const sw=(k)=>PALETTE.map(c=>`<button type="button" class="st-sw" data-stc="${k}" data-v="${c}" style="background:${c}" title="${colorName(c)}" aria-label="${colorName(c)}" aria-pressed="${STRAPS[k]===c}"></button>`).join("");
+  b.innerHTML=`<div class="wforms"><button type="button" class="wf" data-st="0" aria-pressed="${!STRAPS.on}">Sin straps</button><button type="button" class="wf" data-st="1" aria-pressed="${STRAPS.on}">Agregar straps <small><span class="st-old">${money(STRAPS_NORMAL)}</span> +${money(STRAPS_PRICE)}</small></button></div>`+
+  (STRAPS.on?strapSVG()+`<span class="st-lbl">Ribetes: ${colorName(STRAPS.rib)}</span><div class="st-row">${sw("rib")}</div><span class="st-lbl">Cuerpo: ${colorName(STRAPS.body)}</span><div class="st-row">${sw("body")}</div><span class="st-lbl">Etiqueta</span><div class="wforms">${Object.keys(ST_LABS).map(k=>`<button type="button" class="wf" data-stl="${k}" aria-pressed="${STRAPS.lab===k}">${ST_LABS[k]}</button>`).join("")}</div>`:"")+
+  `<p class="stamp-help">Straps personalizados: normalmente ${money(STRAPS_NORMAL)}, en la compra de tus guantes ${money(STRAPS_PRICE)} y te llegan junto con ellos. Eliges el color de los ribetes y del cuerpo, y la etiqueta (dorada, blanca o negra). La felpa del velcro siempre es negra. Es el modelo base: no lleva nombre ni logo.</p>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("#strapsBox button");if(!b)return;
+  if(b.dataset.st!==undefined)STRAPS.on=b.dataset.st==="1";else if(b.dataset.stc)STRAPS[b.dataset.stc]=b.dataset.v;else if(b.dataset.stl)STRAPS.lab=b.dataset.stl;else return;
+  renderStraps();try{renderPrice();summary();snip();}catch(_){}});
+setTimeout(renderStraps,0);
 function renderRellenos(){
   if(!rellenoOk(relleno))relleno=gtype==="pelea"?"pelea":"base";
   const box=document.getElementById("rellenos");if(!box)return;
@@ -2695,6 +2726,7 @@ function shareMessage(){const p=price(),d=delivery(),o=($("#obs")?.value||"").tr
 function waLink(n){let d=String(n||"").replace(/\D/g,"");if(d.length===10)d="52"+d;return d?"https://wa.me/"+d+"?text="+encodeURIComponent(waMessage()):"";}
 function designLines(){
   const L=[["Uso",TYPES[gtype]],["Modelo",M.name+(model==="velcro"?" premium":"")],["Peso",oz+" oz"],["Relleno",RELLENOS[relleno].name],["Palma",palmaX?"Extra soporte (relleno Delcron siliconizado)":"Normal"]];
+  if(STRAPS.on){L.push(["Straps","Sí, personalizados (sin nombre ni logo)"]);L.push(["Straps · ribetes",colorName(STRAPS.rib)]);L.push(["Straps · cuerpo",colorName(STRAPS.body)]);L.push(["Straps · etiqueta",ST_LABS[STRAPS.lab]]);}
   if(PROMO)L.push(["Código de descuento",PROMO.code+" (−"+money(PROMO.desc)+")"]);
   if(hasViper())L.push(["Edición","👻 Fantasma Exótica (piel de pitón)"]);
   if(model==="agujeta"){L.push(["Forma de muñeca",wristName()]);if(crossN)L.push(["Color de las cruces",crossColorName()]);}
@@ -2719,6 +2751,7 @@ function fichaTaller(x,X,Y,Wd,font,disp){
   box(X+w3*2,Y,w3,150,"MODELO",model==="velcro"?"VELCRO":"AGUJETA",false,60);Y+=150;
   box(X,Y,Wd,118,"RELLENO",RELLENOS[relleno].name.toUpperCase(),false,52);Y+=118;
   box(X,Y,Wd,118,"PALMA",palmaX?"EXTRA SOPORTE · DELCRON SILICONIZADO (+1.5 CM)":"NORMAL",palmaX,palmaX?44:52);Y+=118;
+  if(STRAPS.on){box(X,Y,Wd,118,"STRAPS (SIN NOMBRE NI LOGO)",("RIBETES "+colorName(STRAPS.rib)+" · CUERPO "+colorName(STRAPS.body)+" · ETIQUETA "+ST_LABS[STRAPS.lab]).toUpperCase(),true,34);Y+=118;}
   {const t=EST_T?(EST_T==="Sin estampado"?"SIN ESTAMPADO":(EST_T.startsWith("Un solo")?"UN SOLO COLOR":"VARIOS COLORES")):"SIN ELEGIR",u=EST_T==="Sin estampado"?"—":(EST_U?EST_U.toUpperCase():"SIN ELEGIR"),w2=Wd/2;
    box(X,Y,w2,118,"TIPO DE ESTAMPADO",t,!EST_T,52);box(X+w2,Y,w2,118,"UBICACIÓN DEL ESTAMPADO",u,EST_T!=="Sin estampado"&&!EST_U,52);Y+=118;}
   return Y;}
@@ -2781,10 +2814,10 @@ function buildShipping(){
   y=fichaTaller(x,pad,y,W2-pad*2,font,disp)+30;
   // costo
   // presupuesto
-  x.fillStyle="#ffffff";const bh=(p.px?1:0)+(p.pd?1:0)+(p.v?1:0)+(p.s?1:0)+(p.m?1:0)+(p.f?1:0)+(p.fg?1:0)+(p.w3?1:0)+(p.cx?1:0)+(p.r?1:0)+(p.vp?1:0)+(p.cr?1:0)+(p.rd?1:0)+(p.cap?1:0)+(PAY==="mitad"?2:0);const boxH=150+bh*36;x.fillRect(pad,y,W2-pad*2,boxH);x.strokeStyle="#d3d1cc";x.lineWidth=2;x.strokeRect(pad,y,W2-pad*2,boxH);
+  x.fillStyle="#ffffff";const bh=(p.st?1:0)+(p.px?1:0)+(p.pd?1:0)+(p.v?1:0)+(p.s?1:0)+(p.m?1:0)+(p.f?1:0)+(p.fg?1:0)+(p.w3?1:0)+(p.cx?1:0)+(p.r?1:0)+(p.vp?1:0)+(p.cr?1:0)+(p.rd?1:0)+(p.cap?1:0)+(PAY==="mitad"?2:0);const boxH=150+bh*36;x.fillRect(pad,y,W2-pad*2,boxH);x.strokeStyle="#d3d1cc";x.lineWidth=2;x.strokeRect(pad,y,W2-pad*2,boxH);
   let by=y+24;x.font=`700 20px ${font}`;x.fillStyle="#c8102e";x.fillText("COSTO DE TU PEDIDO",pad+24,by);by+=40;
   const row=(a,b)=>{x.font=`500 24px ${font}`;x.fillStyle="#141414";x.fillText(a,pad+24,by);x.textAlign="right";x.fillText(b,W2-pad-24,by);x.textAlign="left";by+=36;};
-  row("Guantes de agujeta",money(BASE));if(p.v)row("Velcro premium","+"+money(p.v));if(p.s)row("Nombre o logo estampado","+"+money(p.s));if(p.m)row("Colores metálicos","+"+money(p.m));if(p.f)row("Cuero premium floater","+"+money(p.f));if(p.fg)row("Floater incluido por llevar metálico","−"+money(p.fg));if(p.cr)row("Charol con textura de cocodrilo","+"+money(p.cr));if(p.w3)row("Muñeca triple","+"+money(p.w3));if(p.cx)row("Muñeca modelo Cruces (5 cruces)","+"+money(p.cx));if(p.r)row("Relleno "+RELLENOS[relleno].name,"+"+money(p.r));if(p.px)row("Palma extra soporte (Delcron siliconizado)","+"+money(p.px));if(p.vp)row("Edición Fantasma Exótica (piel de pitón)","+"+money(p.vp));if(p.pd)row("Código de descuento "+PROMO.code,"−"+money(p.pd));if(p.rd)row("Descuento especial en este modelo","−"+money(p.rd));if(p.cap){x.save();row("🎉 ¡Felicidades! Descuento por ser seleccionado · te ahorras "+money(p.cap),"−"+money(p.cap));x.restore();}if(PAY==="mitad"){const[a1,a2]=halves();by+=4;row("Anticipo 50% para iniciar",money(a1));row("Resto al terminar",money(a2));}
+  row("Guantes de agujeta",money(BASE));if(p.v)row("Velcro premium","+"+money(p.v));if(p.s)row("Nombre o logo estampado","+"+money(p.s));if(p.m)row("Colores metálicos","+"+money(p.m));if(p.f)row("Cuero premium floater","+"+money(p.f));if(p.fg)row("Floater incluido por llevar metálico","−"+money(p.fg));if(p.cr)row("Charol con textura de cocodrilo","+"+money(p.cr));if(p.w3)row("Muñeca triple","+"+money(p.w3));if(p.cx)row("Muñeca modelo Cruces (5 cruces)","+"+money(p.cx));if(p.r)row("Relleno "+RELLENOS[relleno].name,"+"+money(p.r));if(p.px)row("Palma extra soporte (Delcron siliconizado)","+"+money(p.px));if(p.st)row("Straps personalizados (precio especial con tus guantes)","+"+money(p.st));if(p.vp)row("Edición Fantasma Exótica (piel de pitón)","+"+money(p.vp));if(p.pd)row("Código de descuento "+PROMO.code,"−"+money(p.pd));if(p.rd)row("Descuento especial en este modelo","−"+money(p.rd));if(p.cap){x.save();row("🎉 ¡Felicidades! Descuento por ser seleccionado · te ahorras "+money(p.cap),"−"+money(p.cap));x.restore();}if(PAY==="mitad"){const[a1,a2]=halves();by+=4;row("Anticipo 50% para iniciar",money(a1));row("Resto al terminar",money(a2));}
   x.font=`italic 800 38px ${disp}`;x.fillStyle="#c8102e";x.fillText("Total: "+money(p.total)+" MXN",pad+24,by+4);
   x.font=`700 20px ${font}`;x.fillStyle="#1f7a45";x.textAlign="right";x.fillText("Envío gratis a todo México",W2-pad-24,by+14);x.textAlign="left";
   y+=boxH+32;
