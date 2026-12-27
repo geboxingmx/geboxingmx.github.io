@@ -1216,7 +1216,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 26 dic 2026 · 10:55 a. m.</p>
+<p class="ver" id="siteVer">Versión: 27 dic 2026 · 11:10 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1507,8 +1507,10 @@ const isMetalP=c=>isMetal(c)&&!isFloater(c);   /* para precio y reglas: el float
 const isFloater=c=>fl(c).includes("f");
 const isCroc=c=>fl(c).includes("c");
 const isPearl=c=>fl(c).includes("p");
+/* Perla liso y perla floater: se DIBUJAN como gris muy claro metalizado (el nombre y la clave no cambian) */
+const PGRAY={"#f1ede4|p":"#cfd1d4|m","#ebe3d3|fp":"#cfd1d4|fm"},visC=c=>PGRAY[c]||c;
 const base=c=>c.split("|")[0];
-const swatchBg=c=>(isPearl(c)?`linear-gradient(135deg,#ffffffd0 0%,#f3dfe9a0 28%,#dcefeaa0 52%,#f7ecd4a0 74%,#ffffffd0 100%),`:"")+(isCroc(c)?`radial-gradient(ellipse at 30% 22%,#ffffffb0 0 10%,#ffffff00 34%),repeating-linear-gradient(0deg,#0007 0 1.5px,#0000 1.5px 9px),repeating-linear-gradient(90deg,#0006 0 1.5px,#0000 1.5px 13px),`:"")+(typeof c==="string"&&c.endsWith("|v")?`repeating-linear-gradient(60deg,#0003 0 2px,transparent 2px 7px),repeating-linear-gradient(-60deg,#0003 0 2px,transparent 2px 7px),`:"")+(isFloater(c)?`url(${FLOTEXA}) 0 0/60px 60px,`:"")+(isMetal(c)?`linear-gradient(135deg,${base(c)} 0%,#ffffffcc 38%,${base(c)} 55%,#00000066 100%),${base(c)}`:base(c));
+const swatchBg=c0=>{const c=visC(c0);return (isPearl(c)?`linear-gradient(135deg,#ffffffd0 0%,#f3dfe9a0 28%,#dcefeaa0 52%,#f7ecd4a0 74%,#ffffffd0 100%),`:"")+(isCroc(c)?`radial-gradient(ellipse at 30% 22%,#ffffffb0 0 10%,#ffffff00 34%),repeating-linear-gradient(0deg,#0007 0 1.5px,#0000 1.5px 9px),repeating-linear-gradient(90deg,#0006 0 1.5px,#0000 1.5px 13px),`:"")+(typeof c==="string"&&c.endsWith("|v")?`repeating-linear-gradient(60deg,#0003 0 2px,transparent 2px 7px),repeating-linear-gradient(-60deg,#0003 0 2px,transparent 2px 7px),`:"")+(isFloater(c)?`url(${FLOTEXA}) 0 0/60px 60px,`:"")+(isMetal(c)?`linear-gradient(135deg,${base(c)} 0%,#ffffffcc 38%,${base(c)} 55%,#00000066 100%),${base(c)}`:base(c));}
 const label=c=>base(c).toUpperCase()+(isMetal(c)?" metálico":"");
 let SH=null;
 
@@ -1646,7 +1648,7 @@ function draw(){
   ctx.clearRect(0,0,CW,CH);ctx.drawImage(table,0,0);
   if(!zmap||!art)return;
   const img=gx.createImageData(W,H),d=img.data,rgb={},met={};
-  const flo={},vip={},cro={},prl={};ZONES.forEach(z=>{if(!z.label){rgb[z.id]=hex(base(colors[z.id]));met[z.id]=isMetal(colors[z.id]);flo[z.id]=isFloater(colors[z.id]);vip[z.id]=isViper(colors[z.id]);cro[z.id]=isCroc(colors[z.id]);prl[z.id]=isPearl(colors[z.id]);}});
+  const flo={},vip={},cro={},prl={};ZONES.forEach(z=>{if(!z.label){const vc=visC(colors[z.id]);rgb[z.id]=hex(base(vc));met[z.id]=isMetal(vc);flo[z.id]=isFloater(vc);vip[z.id]=isViper(vc);cro[z.id]=isCroc(vc);prl[z.id]=isPearl(vc);}});
   const CN=Object.values(cro).some(Boolean)?crocNoise(W,H):null;
   const FN=floaterNoise(W,H),VNA=Object.values(vip).some(Boolean)?viperNoise(W,H):null;
   for(const k in M.fixed)rgb[k]=hex(M.fixed[k]);
@@ -2541,7 +2543,7 @@ function setPalma(v){palmaX=!!v;renderPalma();try{draw();renderPrice();summary()
 document.addEventListener("click",e=>{const b=e.target.closest("[data-palma]");if(!b)return;setPalma(b.dataset.palma==="1");if(b.closest("#swatches"))try{fillSheet();}catch(_){}});
 setTimeout(renderPalma,0);
 function strapSVG(){const lb=STRAPS.lab,lf=lb==="dorada"?"#d9b23c":lb==="blanca"?"#f4f1ea":"#141414",lt=lb==="negra"?"#f4f1ea":"#141414";
-  return `<svg class="st-prev" viewBox="0 0 420 70" role="img" aria-label="Vista previa del strap"><defs><linearGradient id="stSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect x="3" y="6" width="414" height="58" rx="14" fill="${base(STRAPS.rib)}" stroke="#00000033"/>${isMetal(STRAPS.rib)||isCroc(STRAPS.rib)?`<rect x="3" y="6" width="414" height="58" rx="14" fill="url(#stSh)"/>`:""}<rect x="12" y="14" width="396" height="42" rx="8" fill="${base(STRAPS.body)}" stroke="#00000030"/>${isMetal(STRAPS.body)||isCroc(STRAPS.body)?`<rect x="12" y="14" width="396" height="42" rx="8" fill="url(#stSh)"/>`:""}<rect x="318" y="14" width="90" height="42" rx="8" fill="#0c0c0c"/><text x="363" y="39" font-size="9" fill="#8a8a8a" text-anchor="middle" font-family="sans-serif">felpa velcro</text><rect x="150" y="20" width="92" height="30" rx="2" fill="${lf}" stroke="#00000055"/><text x="196" y="40" font-size="15" font-style="italic" font-family="Georgia,serif" fill="${lt}" text-anchor="middle">GEboxing</text></svg>`;}
+  return `<svg class="st-prev" viewBox="0 0 420 70" role="img" aria-label="Vista previa del strap"><defs><linearGradient id="stSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect x="3" y="6" width="414" height="58" rx="14" fill="${base(visC(STRAPS.rib))}" stroke="#00000033"/>${isMetal(visC(STRAPS.rib))||isCroc(STRAPS.rib)?`<rect x="3" y="6" width="414" height="58" rx="14" fill="url(#stSh)"/>`:""}<rect x="12" y="14" width="396" height="42" rx="8" fill="${base(visC(STRAPS.body))}" stroke="#00000030"/>${isMetal(visC(STRAPS.body))||isCroc(STRAPS.body)?`<rect x="12" y="14" width="396" height="42" rx="8" fill="url(#stSh)"/>`:""}<rect x="318" y="14" width="90" height="42" rx="8" fill="#0c0c0c"/><text x="363" y="39" font-size="9" fill="#8a8a8a" text-anchor="middle" font-family="sans-serif">felpa velcro</text><rect x="150" y="20" width="92" height="30" rx="2" fill="${lf}" stroke="#00000055"/><text x="196" y="40" font-size="15" font-style="italic" font-family="Georgia,serif" fill="${lt}" text-anchor="middle">GEboxing</text></svg>`;}
 function renderStraps(){const b=document.getElementById("strapsBox");if(!b)return;{const c=document.getElementById("stCta");if(c){c.classList.toggle("on",STRAPS.on);c.innerHTML=STRAPS.on?`✅ Straps personalizados agregados (+${money(STRAPS_PRICE)}) · toca para cambiar colores`:`🥊 Agrega tus straps personalizados por ${money(STRAPS_PRICE)} <span class="st-old">${money(STRAPS_NORMAL)}</span> · toca aquí`;}}
   const one=(k,c)=>`<button type="button" class="st-sw" data-stc="${k}" data-v="${c}" style="background:${swatchBg(c)}" title="${colorName(c)}" aria-label="${colorName(c)}" aria-pressed="${STRAPS[k]===c}"></button>`;
   const sw=(k)=>[["Básicos",PALETTE],["Metálicos",METALS2],["Premium floater y perla",FLOATER],["Charol cocodrilo",CROC]].map(([n,l])=>`<small class="st-g">${n}</small><div class="st-row">${l.map(c=>one(k,c)).join("")}</div>`).join("");
@@ -3201,7 +3203,7 @@ function kDefs(){const pats=["L","R"].map(s=>{const c=kc(s);return `<linearGradi
   ${Object.entries(METAL_TXT).map(([k,v])=>`<linearGradient id="kT_${k}" x1="0" y1="0" x2="0" y2="1">${v.stops.map((s,i)=>`<stop offset="${i/(v.stops.length-1)}" stop-color="${s}"/>`).join("")}</linearGradient>`).join("")}
   <linearGradient id="kXgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".45" stop-color="#b8901c"/><stop offset=".7" stop-color="#f2d572"/><stop offset="1" stop-color="#8a6a10"/></linearGradient>
   <linearGradient id="kXsilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9da2aa"/><stop offset=".7" stop-color="#eef0f2"/><stop offset="1" stop-color="#6d727a"/></linearGradient></defs>`;}
-function sideLayer(s){const c=kc(s),x=s==="L"?0:400,r=(f,extra="")=>`<rect x="${x}" y="0" width="400" height="860" ${f} ${extra}/>`;
+function sideLayer(s){const c=visC(kc(s)),x=s==="L"?0:400,r=(f,extra="")=>`<rect x="${x}" y="0" width="400" height="860" ${f} ${extra}/>`;
   let o=r(`fill="${base(c)}"`);
   if(isCroc(c))o+=r(`fill="url(#kCroc)"`)+r(`fill="url(#kGloss)"`);
   else if(isFloater(c))o+=r(`fill="url(#kFlo)"`)+r(`fill="#fff"`,`filter="url(#kGrain)"`);
@@ -3473,7 +3475,7 @@ kRender();
  }}
  document.getElementById("v-concha").addEventListener("focusin",e=>{if(e.target.matches("input,select,textarea")){$k("kStage").classList.add("k-unstick");setTimeout(()=>e.target.scrollIntoView({block:"center"}),300);}});
  document.getElementById("v-concha").addEventListener("focusout",e=>{if(e.target.matches("input,select,textarea"))setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("#v-concha input,#v-concha select"))$k("kStage").classList.remove("k-unstick");},200);});
- window.kMani=kMani;const kcol=s=>K.one&&s==="R"?K.L:K[s];kGo(1);
+ window.kMani=kMani;const kcol=s=>visC(K.one&&s==="R"?K.L:K[s]);kGo(1);
 })();
 </script>
 
