@@ -858,6 +858,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
         <div class="sheet-head"><b id="sst">Tu nombre o logo</b><button class="close" id="sclose" type="button" aria-label="Cerrar">×</button></div>
         <div class="gb-box" id="gbBox"></div>
         <p class="eta-warn">⏱ Sin nombre ni logo tus guantes salen en <b>35 a 39 días hábiles</b>. Con estampado tardan <b>37 a 45 días hábiles</b> y cuestan <b>+$150</b>.</p>
+        <p class="met-warn" id="estNote">ℹ️ <b>El nombre o logo es un estampado: un extra decorativo.</b> Va aplicado sobre el cuero y con el uso y los golpes puede gastarse o desprenderse. <b>No es parte del guante</b>: no cambia el cuero, el relleno, las costuras ni la protección. Tiene su propia garantía de <b>1 semana</b>: si se desprende, te devolvemos los <b>$150</b> del estampado.</p>
         <div class="logo-up"><label class="logo-btn" for="upl"><span aria-hidden="true">📷</span><span><b>Subir mi logo</b><small>Foto o imagen de tu galería (JPG, PNG o captura)</small></span></label>
           <input type="file" id="upl" accept="image/*" hidden>
           <div class="logo-bg" id="logoBg" hidden><span id="logoBgT"></span><button type="button" class="tlink" id="logoBgBtn"></button></div></div>
@@ -1063,6 +1064,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
           <li>Costuras: <b>3 meses</b>. Si una costura se abre, la reparamos.</li>
           <li><b>La despintura del cuero NO tiene garantía.</b> Con el uso, el roce y el sudor el tinte se va gastando; es normal en los guantes de cuero.</li>
           <li><b>Tonos metálicos:</b> en cualquier zona del guante llegan a despintarse. Es normal en estos tonos y no tiene garantía.</li>
+          <li><b>Nombre o logo estampado: es un extra decorativo, no es parte del guante.</b> Con el uso puede gastarse o desprenderse; eso no cambia la calidad del cuero, el relleno ni las costuras. Garantía del estampado: <b>1 semana</b>. Si se desprende te devolvemos los <b>$150</b> de ese estampado (o 25% de descuento en tu siguiente compra).</li>
           <li>Tampoco cubre rayones, golpes, humedad, calor ni mal almacenamiento.</li>
         </ul>
       </div>
@@ -1216,7 +1218,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 27 dic 2026 · 11:10 a. m.</p>
+<p class="ver" id="siteVer">Versión: 27 dic 2026 · 3:45 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1288,7 +1290,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <div class="tc" style="--tc:#6b3fa0">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_garantia"><span class="tc-i" aria-hidden="true">🛡️</span><span class="tc-t"><b>Garantía</b><small>Costuras 3 meses · la despintura no tiene garantía</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_garantia" hidden><ul><li>Costuras: <b>3 meses</b>. Estampados: <b>1 semana</b>.</li><li>La garantía es en <b>costuras</b>. <b>La despintura del cuero no tiene garantía.</b></li><li><b>Tonos metálicos:</b> en cualquier zona llegan a despintarse; es normal y no tiene garantía.</li><li><b>No cubre</b> rayones, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_garantia" hidden><ul><li>Costuras: <b>3 meses</b>. Estampados: <b>1 semana</b>.</li><li><b>El estampado (nombre o logo) es un extra decorativo</b> y no es permanente: con el uso puede gastarse o desprenderse. Su garantía cubre solo el costo del estampado (<b>$150</b>), no el guante.</li><li>La garantía es en <b>costuras</b>. <b>La despintura del cuero no tiene garantía.</b></li><li><b>Tonos metálicos:</b> en cualquier zona llegan a despintarse; es normal y no tiene garantía.</li><li><b>No cubre</b> rayones, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#a86f00">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_metal"><span class="tc-i" aria-hidden="true">⚠️</span><span class="tc-t"><b>Puño metálico</b><small>Sin garantía por desgaste</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
@@ -1296,7 +1298,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <div class="tc" style="--tc:#3a3a3a">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_bordado"><span class="tc-i" aria-hidden="true">🧵</span><span class="tc-t"><b>Estampado y bordado</b><small>Bordado se cotiza aparte</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_bordado" hidden><ul><li>Los nombres y logos son <b>estampados</b>.</li><li><b>Edición Fantasma Exótica:</b> piel de pitón en el pulgar (paloma, pulgar inferior y superior), <b>+$400 MXN</b> por par. Solo 2 pares al mes. Son guantes de <b>entrenamiento</b>, no para sparring.</li><li>El <b>bordado</b> se cotiza aparte por WhatsApp (<b>$400 a $900 MXN</b>, según el diseño).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_bordado" hidden><ul><li>Los nombres y logos son <b>estampados</b> (DTF o vinil textil) aplicados sobre el cuero.</li><li>Son un <b>extra decorativo</b>: no son parte de la estructura del guante y <b>no definen su calidad</b> (cuero, relleno y costuras). Con el uso y los golpes pueden gastarse o desprenderse.</li><li>Garantía del estampado: <b>1 semana</b>. Si se desprende, se devuelve el costo del estampado (<b>$150</b>).</li><li><b>Edición Fantasma Exótica:</b> piel de pitón en el pulgar (paloma, pulgar inferior y superior), <b>+$400 MXN</b> por par. Solo 2 pares al mes. Son guantes de <b>entrenamiento</b>, no para sparring.</li><li>El <b>bordado</b> se cotiza aparte por WhatsApp (<b>$400 a $900 MXN</b>, según el diseño).</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       </div>
     </div>
@@ -1341,6 +1343,9 @@ El resultado son guantes firmes desde el primer golpe, que protegen tu mano y qu
 • Si dentro de esa semana el estampado se desprende o presenta daño por defecto de fabricación, puedes elegir una de estas opciones:
    A) Devolución de los $150 pesos extra de cada estampado, directo a ti.
    B) 25% de descuento en tu siguiente compra.
+• El estampado (nombre o logo en DTF o vinil textil) es un extra decorativo aplicado sobre el cuero. No es permanente: con el uso y los golpes puede gastarse o desprenderse.
+• El estampado no es parte de la estructura del guante: si se desprende, no cambia la calidad del cuero, del relleno ni de las costuras.
+• La garantía del estampado cubre solo el costo del estampado, no el guante completo.
 
 3. La garantía no incluye
 
@@ -2716,11 +2721,12 @@ function waMessage(){const L=designLines().map(([a,b])=>`• ${a}: ${b}`).join("
   return `#PEDIDOGEBOXING${PROMO?" #CODIGO"+PROMO.code:""}\n${intro}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}Fecha del pedido: ${sdate(d.hoy)}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)} (${d.a} a ${d.b} días hábiles)\n\nDISEÑO\n${L}\n\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""} (envío gratis a todo México)`+(o?`\nObservaciones: ${o}`:"")+`\n\nForma de pago: ${PAY?PAY_NAME[PAY]:"por definir"}\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+tycMsg(TYC_AT)+(LOGO?"\n\n📎 Mi logo te lo envío por aquí.":"")+`\n\n📎 Te envío mis 2 hojas del pedido (diseño y costo).`;}
 function fichaTxt(){return `Onzas: ${oz} oz · Modelo: ${model==="velcro"?"Velcro":"Agujeta"}`+(model==="agujeta"?` · Muñeca: ${crossN?"Cruces":(wristTriple?"TRIPLE":"Sencilla")}`:"")+`\nRelleno: ${RELLENOS[relleno].name}`;}
 /* Registro de aceptación de términos: fecha/hora, versión y huella del texto. Va en la hoja 2 y en el WhatsApp del cliente. */
-const TYC_VER="14 dic 2026";let TYC_AT=null,K_TYC_AT=null;
+const TYC_VER="27 dic 2026";let TYC_AT=null,K_TYC_AT=null;
 function tycHash(){const t=(document.querySelector("#infoModal .modal-body")?.textContent||"").replace(/\s+/g," ").trim();let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,"0");}
 function tycWhen(d){d=d||new Date();try{return d.toLocaleString("es-MX",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Mexico_City"})+" (hora del centro de México)";}catch(e){return d.toLocaleString("es-MX");}}
+const TYC_EST="El nombre o logo es un estampado extra y decorativo: con el uso puede gastarse o desprenderse. Su garantía es de 1 semana y cubre solo el costo del estampado ($150), no el guante.";
 const TYC_POINTS=["Mis guantes son personalizados y hechos a mano: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía).","La garantía es solo en costuras (3 meses). La despintura del cuero no tiene garantía; los tonos metálicos llegan a despintarse con el uso.","Las fechas de entrega son estimadas y cuentan desde que GEboxing confirma mi pedido."];
-function tycMsg(at,obj){at=at||new Date();return `\n\n✅ ACEPTO LOS TÉRMINOS Y CONDICIONES de GEboxing (versión ${TYC_VER}, huella ${tycHash()}), aceptados el ${tycWhen(at)}. Entiendo que ${obj||"mis guantes son personalizados y hechos a mano"}: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía en costuras), y que la despintura no tiene garantía.`;}
+function tycMsg(at,obj){at=at||new Date();return `\n\n✅ ACEPTO LOS TÉRMINOS Y CONDICIONES de GEboxing (versión ${TYC_VER}, huella ${tycHash()}), aceptados el ${tycWhen(at)}. Entiendo que ${obj||"mis guantes son personalizados y hechos a mano"}: al confirmar mi diseño ya no hay cambios ni devoluciones (salvo garantía en costuras), y que la despintura no tiene garantía.${!obj&&STAMPS.length?" También entiendo que el nombre o logo es un estampado extra y decorativo que con el uso puede gastarse o desprenderse; su garantía es de 1 semana y cubre solo el costo del estampado ($150), no el guante.":""}`;}
 function tycBlock(x,pad,y,w,font,at,who,folio,points){at=at||new Date();const L=[];x.font=`500 19px ${font}`;
   const head=`${who?who+" aceptó":"El cliente aceptó"} los términos y condiciones de GEboxing el ${tycWhen(at)}. ${folio?"Folio "+folio+" · ":""}versión ${TYC_VER} · huella ${tycHash()}.`;
   wrapText(x,head,w-40).forEach(l=>L.push([l,"500"]));points.forEach(t=>wrapText(x,"• "+t,w-40).forEach(l=>L.push([l,"500"])));
@@ -2845,7 +2851,7 @@ function buildShipping(){
   y+=10;x.fillStyle="#d3d1cc";x.fillRect(pad,y,W2-pad*2,2);y+=24;
   x.font=`italic 800 34px ${disp}`;x.fillStyle="#c8102e";x.fillText("Total: "+money(p.total)+" MXN",pad,y);x.font=`700 20px ${font}`;x.fillStyle="#1f7a45";x.textAlign="right";x.fillText("Envío gratis a todo México",W2-pad,y+8);x.textAlign="left";y+=60;
   x.font=`500 18px ${font}`;x.fillStyle="#5f5d58";
-  y=tycBlock(x,pad,y,W2-pad*2,font,TYC_AT,CLI,FOLIO,TYC_POINTS);x.font=`500 18px ${font}`;x.fillStyle="#5f5d58";
+  y=tycBlock(x,pad,y,W2-pad*2,font,TYC_AT,CLI,FOLIO,STAMPS.length?TYC_POINTS.concat([TYC_EST]):TYC_POINTS);x.font=`500 18px ${font}`;x.fillStyle="#5f5d58";
   wrapText(x,"Después de pagar, envía tu comprobante de pago por WhatsApp y espera la confirmación del taller GEboxing. Las fechas son estimadas y empiezan a contar cuando GEboxing confirma tu pedido. Tu diseño será revisado y verificado por nuestro equipo antes de fabricarse.",W2-pad*2).forEach(l=>{x.fillText(l,pad,y);y+=26;});
   y=drawQR(x,pad,y,W2-pad*2,font);if(WA){y+=8;x.font=`700 20px ${font}`;x.fillStyle="#141414";x.fillText("WhatsApp oficial GEboxing: "+waPretty(WA),pad,y);y+=30;}
   y+=pad-10;const out=document.createElement("canvas");out.width=W2;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out;}
