@@ -56,7 +56,8 @@ function sacarJson(t) {
   try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
 }
 
-const abierto = (env) => { if (env.ABIERTO === "si") return true; const mx = new Date(Date.now() - 6 * 3600000), d = mx.getUTCDay(), h = mx.getUTCHours(); return (d === 1 && h >= 9) || (d === 2 && h < 9); };
+const hoyMx = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
+const abierto = (env) => { if (env.ABIERTO === "si" || env.ABIERTO === hoyMx()) return true; const mx = new Date(Date.now() - 6 * 3600000), d = mx.getUTCDay(), h = mx.getUTCHours(); return (d === 1 && h >= 9) || (d === 2 && h < 9); };
 export default {
   async fetch(req, env) {
     const origen = req.headers.get("Origin") || "";
@@ -80,7 +81,7 @@ export default {
     if ((!texto && !img) || catalogo.length < 200) return json(o, { ok: false, error: "Escribe cómo quieres tus guantes." }, 400);
 
     const ip = req.headers.get("CF-Connecting-IP") || "sin-ip";
-    const limite = parseInt(env.LIMITE_DIA, 10) || 3;
+    const limite = env.ABIERTO === hoyMx() ? 40 : parseInt(env.LIMITE_DIA, 10) || 3;
     if (!(await contar(ip, limite, false))) return json(o, { ok: false, tope: true, error: "Ya se usaron las propuestas de hoy desde esta conexión." }, 429);
 
     const contenido = [];
