@@ -1218,7 +1218,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 30 dic 2026 · 8:45 p. m.</p>
+<p class="ver" id="siteVer">Versión: 31 dic 2026 · 11:40 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1866,7 +1866,7 @@ function drawStamp(){
 const BASE=2340,VELCRO=150,STAMP=150; /* 22 dic 2026: todo subió $150 (antes 2190); el total siempre se redondea hacia abajo a terminación 90 */
 const money=n=>"$"+n.toLocaleString("es-MX");
 /* Tope: ningún par pasa de PRICE_CAP; si lo pasa queda en PRICE_CAP_TO con descuento de "seleccionado" */
-const PRICE_CAP=3350,PRICE_CAP_RAW=3340;
+const PRICE_CAP=2990,PRICE_CAP_RAW=2990; /* 31 dic 2026: ningún par de guantes pasa de $2,990 */
 /* ===== Códigos de descuento =====
    Se guardan cifrados (SHA-256 del código en MAYÚSCULAS y sin espacios) para que no se puedan leer en la página.
    desc = pesos de descuento (se restan antes del redondeo a 90) · wa = WhatsApp a donde llega el pedido · hasta = fecha fin (null = sin fecha) */
