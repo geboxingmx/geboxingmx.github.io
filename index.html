@@ -1218,7 +1218,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 28 dic 2026 · 10:25 a. m.</p>
+<p class="ver" id="siteVer">Versión: 30 dic 2026 · 8:45 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1648,6 +1648,27 @@ function realPrep(){if(RCACHE&&RCACHE.zm===zmap)return RCACHE;const N=W*H,gr=new
     const o2=new Float32Array(N);for(let x=0;x<W;x++){let acc=0;for(let y=-r;y<H+r;y++){if(y+r<H&&y+r>=0)acc+=o[(y+r)*W+x];if(y-r-1>=0&&y-r-1<H)acc-=o[(y-r-1)*W+x];if(y>=0&&y<H)o2[y*W+x]=acc/s;}}return o2;};
   const b1=blur(blur(e,4),3);for(let i=0;i<N;i++)ao[i]=1-Math.min(1,b1[i]*3.2)*.30;
   RCACHE={zm:zmap,gr,ao};return RCACHE;}
+/* Piezas vecinas del MISMO color = una sola pieza: se borra la costura entre ellas (pulgar dividido y palma) */
+const MERGE={agujeta:[[7,8,10,"pulgar"],[4,5,9,"palma"]],velcro:[[6,5,10,"pulgar"],[2,12,0,"palma"]]};
+const mergedParts=()=>(MERGE[model]||[]).filter(([a,b])=>colors[a]&&colors[a]===colors[b]);
+function healPatch(a,b,R,ao){const N=W*H,grow=(src,dst)=>{const d=new Uint8Array(N);let cur=[];
+    for(let i=0;i<N;i++)if(zmap[i]===src){const x=i%W;if((x>0&&zmap[i-1]===dst)||(x<W-1&&zmap[i+1]===dst)||zmap[i-W]===dst||zmap[i+W]===dst)cur.push(i);}
+    for(let k=1;k<=R&&cur.length;k++){const nx=[];for(const i of cur){const x=i%W,nb=[x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W];for(const j of nb){if(j<0||j>=N||d[j]||zmap[j]!==dst)continue;d[j]=k;nx.push(j);}}cur=nx;}return d;};
+  const da=grow(b,a),db=grow(a,b),pos=new Int32Array(N).fill(-1),idx=[];
+  for(let i=0;i<N;i++)if(da[i]||db[i]){pos[i]=idx.length;idx.push(i);}
+  const n=idx.length,v=new Float32Array(n*4),CH=ao?4:3,src=(i,c)=>c<3?SH[i*4+c]:ao[i];
+  for(let c=0;c<CH;c++){let sum=0,cn=0;for(const i of idx){const x=i%W;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W]){if(j<0||j>=N||pos[j]>=0)continue;const z=zmap[j];if(z===a||z===b){sum+=src(j,c);cn++;}}}
+    const avg=cn?sum/cn:(c<3?128:1);for(let k=0;k<n;k++)v[k*4+c]=avg;}
+  for(let it=0;it<260;it++)for(let q=0;q<n;q++){const k=it&1?n-1-q:q,i=idx[k],x=i%W,nb=[x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W];
+    for(let c=0;c<CH;c++){let sum=0,cn=0;for(const j of nb){if(j<0||j>=N)continue;const z=zmap[j];if(z!==a&&z!==b)continue;sum+=pos[j]>=0?v[pos[j]*4+c]:src(j,c);cn++;}if(cn)v[k*4+c]=sum/cn;}}
+  return {idx,v};}
+function healSet(){if(!zmap||!SH||!art||!M.cache)return null;const act=mergedParts().filter(p=>p[2]>0);if(!act.length)return null;
+  const C=M.cache,key=act.map(p=>p[0]).join("-");C.heal=C.heal||{};if(C.heal[key])return C.heal[key];
+  const RP=REAL?realPrep():null,sh=new Uint8ClampedArray(SH),ao=RP?new Float32Array(RP.ao):null;
+  const ac=document.createElement("canvas");ac.width=W;ac.height=H;const ax=ac.getContext("2d");ax.drawImage(art,0,0);const ad=ax.getImageData(0,0,W,H);
+  C.hp=C.hp||{};act.forEach(([a,b,R])=>{const P=C.hp[a]||(C.hp[a]=healPatch(a,b,R,RP?RP.ao:null));
+    P.idx.forEach((i,k)=>{sh[i*4]=P.v[k*4];sh[i*4+1]=P.v[k*4+1];sh[i*4+2]=Math.min(SH[i*4+2],P.v[k*4+2]);if(ao)ao[i]=P.v[k*4+3];ad.data[i*4+3]=0;});});
+  ax.putImageData(ad,0,0);return C.heal[key]={sh,ao,art:ac};}
 function draw(){
   if(!table)table=buildTable();
   ctx.clearRect(0,0,CW,CH);ctx.drawImage(table,0,0);
@@ -1662,12 +1683,13 @@ function draw(){
   const WC=model==="agujeta"&&wristTriple&&zmap?wristCols():null,TM=model==="agujeta"&&crossN&&TPL&&zmap;
   const crgb=crossCols.map(c=>hex(base(c))),cmet=crossCols.map(isMetal);
   const RP=REAL?realPrep():null;
+  const HL=healSet(),SHD=HL?HL.sh:SH,AOD=HL&&HL.ao?HL.ao:(RP?RP.ao:null),palmOne=model==="velcro"&&colors[2]===colors[12];
   for(let i=0,p=0;i<zmap.length;i++,p+=4){
     const z=zmap[i];if(z===10)continue;
     let c=z&&rgb[z]?rgb[z]:[20,20,20],r,g,b,mz=met[z],fz=flo[z],te=0,ts=0,bk=0,cm=0,cz=CN&&cro[z],pz=prl[z];
     if(TM&&z===2){const q=tplAt(i%W,(i/W)|0);if(q&&q.k){c=crgb[q.k-1];mz=cmet[q.k-1];fz=false;cz=false;pz=false;te=q.e;ts=q.s;if(mz)cm=q.k;if(blinkOn&&q.k===blinkK)bk=1;}else if(q&&q.e){te=q.e*.7;}}
     if(SH&&z){
-      let m=SH[p]/255*1.6,s=SH[p+1]/255,st=SH[p+2]/255,wh=0;
+      let m=SHD[p]/255*1.6,s=SHD[p+1]/255,st=SHD[p+2]/255,wh=0;
       if(z===2&&WC){const x=i%W,y=(i/W)|0,t0=WC.top[x],t1=WC.bot[x];if(t0>=0&&t1>t0+6){
         const u3=(y-t0)/(t1-t0+1)*3,u=u3-Math.floor(u3),bump=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.55);
         const bp=Math.sin(Math.PI*Math.min(1,Math.max(0,u)));m=m*(.3+.9*Math.pow(bp,.8));wh=Math.max(0,1-Math.abs(u-.3)/.13)*.75;
@@ -1708,13 +1730,13 @@ function draw(){
       if(cm){ // brillo metálico de la cruz: reflejos diagonales que cambian con la forma
         const x=i%W,y=(i/W)|0,u=(x*.55+y*.85)*.045+cm*1.9,band=Math.pow(Math.max(0,Math.sin(u)),10),soft=Math.pow(Math.max(0,Math.sin(u*.5+.8)),3);
         const dk=.55+.45*soft;r=r*dk+band*(c[0]*.5+175);g=g*dk+band*(c[1]*.5+170);b=b*dk+band*(c[2]*.5+160);}
-      if(model==="velcro"&&(z===2||z===12)){const x=i%W,y=(i/W)|0,dd=(x+y-PALM_SPLIT)/1.414,ad=Math.abs(dd);
+      if(model==="velcro"&&!palmOne&&(z===2||z===12)){const x=i%W,y=(i/W)|0,dd=(x+y-PALM_SPLIT)/1.414,ad=Math.abs(dd);
         if(ad<1.6){const f=.55+.3*ad/1.6;r*=f;g*=f;b*=f;}else if(ad>3&&ad<4.3&&((x-y+1000)%9)<5)st=Math.max(st,.8);}
       if(te>0){const f=1-te*.82;r*=f;g*=f;b*=f;}
       if(ts>0)st=Math.max(st,ts*.8);
       if(st>0){const tc=232*Math.min(1.15,m);r=r*(1-st*.75)+tc*st*.75;g=g*(1-st*.75)+tc*st*.75;b=b*(1-st*.75)+(tc-6)*st*.75;}
     }else{r=c[0];g=c[1];b=c[2];}
-    if(RP&&SH&&z){const a=RP.ao[i];r*=a;g*=a;b*=a;}
+    if(RP&&SH&&z){const a=AOD[i];r*=a;g*=a;b*=a;}
     if(bk){r=r*.35+255*.65;g=g*.35+236*.65;b=b*.35+120*.65;}
     if(z===hl){r=r*.5+127;g=g*.5+107;b=b*.5;}
     d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;}
@@ -1725,7 +1747,7 @@ function draw(){
   ctx.save();ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=26;ctx.shadowOffsetX=10;ctx.shadowOffsetY=16;
   ctx.drawImage(gl,OX,OY);ctx.shadowColor="rgba(0,0,0,.22)";ctx.shadowBlur=5;ctx.shadowOffsetX=2;ctx.shadowOffsetY=3;
   ctx.drawImage(gl,OX,OY);ctx.restore();
-  ctx.save();ctx.globalAlpha=SH?(REAL?.16:.5):1;ctx.drawImage(art,OX,OY);ctx.restore();
+  ctx.save();ctx.globalAlpha=SH?(REAL?.16:.5):1;ctx.drawImage(HL?HL.art:art,OX,OY);ctx.restore();
   const L=LABELS[colors[11]].img;
   if(L&&L.complete&&L.naturalWidth){
     const lb=curLabel(),w=lb.w,h=w*L.naturalHeight/L.naturalWidth,x=-w/2,y=-h/2;
@@ -2742,6 +2764,7 @@ function shareMessage(){const p=price(),d=delivery(),o=($("#obs")?.value||"").tr
 function waLink(n){let d=String(n||"").replace(/\D/g,"");if(d.length===10)d="52"+d;return d?"https://wa.me/"+d+"?text="+encodeURIComponent(waMessage()):"";}
 function designLines(){
   const L=[["Uso",TYPES[gtype]],["Modelo",M.name+(model==="velcro"?" premium":"")],["Peso",oz+" oz"],["Relleno",RELLENOS[relleno].name],["Palma",palmaX?"EXTRA SOPORTE (+1.5 cm)":"Normal"]];
+  mergedParts().forEach(p=>L.push([p[3]==="pulgar"?"Corte del pulgar":"Corte de la palma","UNA SOLA PIEZA (sin división)"]));
   if(STRAPS.on){L.push(["Straps","Sí, personalizados (sin nombre ni logo)"]);L.push(["Straps · ribetes",colorName(STRAPS.rib)]);L.push(["Straps · cuerpo",colorName(STRAPS.body)]);L.push(["Straps · etiqueta","Dorado metálico"]);}
   if(PROMO)L.push(["Código de descuento",PROMO.code+" (−"+money(PROMO.desc)+")"]);
   if(hasViper())L.push(["Edición","👻 Fantasma Exótica (piel de pitón)"]);
