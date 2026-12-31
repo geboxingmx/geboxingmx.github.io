@@ -1,4 +1,4 @@
-/* GEboxing · Diseñador con inteligencia artificial
+/* GEboxing · Gbot, el diseñador con inteligencia artificial (abre lunes 9:00 a. m., 24 horas, hora del centro de México; ABIERTO="si" lo abre siempre)
    Este "servidorcito" (Cloudflare Worker) guarda la llave de la IA. La página le manda lo que escribió
    el cliente y él devuelve UNA receta de guante. La llave nunca va en la página.
    Secreto necesario (se pone en Cloudflare, no aquí): ANTHROPIC_API_KEY
@@ -56,6 +56,7 @@ function sacarJson(t) {
   try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
 }
 
+const abierto = (env) => { if (env.ABIERTO === "si") return true; const mx = new Date(Date.now() - 6 * 3600000), d = mx.getUTCDay(), h = mx.getUTCHours(); return (d === 1 && h >= 9) || (d === 2 && h < 9); };
 export default {
   async fetch(req, env) {
     const origen = req.headers.get("Origin") || "";
@@ -65,6 +66,7 @@ export default {
     if (!ORIGENES.includes(origen)) return json(o, { ok: false, error: "Solo para la página de GEboxing." }, 403);
     if (!env.ANTHROPIC_API_KEY) return json(o, { ok: false, error: "Falta configurar la llave en Cloudflare." }, 500);
 
+    if (!abierto(env)) return json(o, { ok: false, cerrado: true, error: "Gbot solo abre los lunes a las 9:00 a. m. y dura 24 horas." }, 403);
     let d;
     try {
       const crudo = await req.text();
