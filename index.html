@@ -1246,7 +1246,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 31 dic 2026 · 3:20 p. m.</p>
+<p class="ver" id="siteVer">Versión: 31 dic 2026 · 3:40 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -3601,6 +3601,9 @@ kRender();
       "ONZAS: "+OZ.join(", ")+" (uso pelea: solo 8 o 10)",
       "RELLENOS (clave=nombre, usos donde se permite): "+Object.keys(RELLENOS).map(k=>k+"="+RELLENOS[k].name+" ["+RELLENOS[k].uses.filter(u=>usos.includes(u)).join(",")+"]").join("; "),
       "ETIQUETA: "+Object.keys(LABELS).join(" o "),
+      "PRECIOS en pesos (el total se redondea hacia abajo a terminación 90 y ningún par pasa de "+PRICE_CAP+"): guante base "+BASE+"; modelo velcro +"+VELCRO+"; algún color metálico +"+METAL_EXTRA+" (una sola vez); algún cuero premium floater o perla +"+FLOATER_EXTRA+" (una sola vez; gratis si ya lleva metálico); charol cocodrilo +"+CROC_EXTRA+"; muñeca triple +"+TRIPLE_EXTRA+"; cruces +"+CROSS_EXTRA+"; palma extra +"+PALMA_EXTRA+"; straps +"+STRAPS_PRICE+"; rellenos: "+Object.keys(RELLENOS).map(k=>k+" +"+RELLENOS[k].x).join(", ")+". Los colores básicos no cuestan extra.",
+      "STRAPS (opcionales, +"+STRAPS_PRICE+"): se personalizan ribetes y cuerpo con cualquier color del catálogo menos pitón.",
+      "FORMAS DE PAGO (se eligen al tocar Comprar, no aquí): "+Object.values(PAY_NAME).join("; ")+".",
       "REGLAS:",
       "- El puño (pieza 1) NO acepta: "+Object.keys(PUNO_NO).map(colorName).join(", ")+". De preferencia el puño va en color básico o floater (con puño metálico o de charol no se puede poner nombre ni logo).",
       "- Muñeca triple y cruces: solo en el modelo agujeta. Las cruces son 5 y sus colores salen de los básicos y metálicos.",
@@ -3623,6 +3626,7 @@ kRender();
       if(z.only){colors[z.id]=z.only.includes(c)?c:z.def;return;}
       if(!ok.has(c))c=fall;if(z.name==="Puño"&&PUNO_NO[c])c=PUNO_NO[c];if(peleaNo(c))c=PELEA_NO[c]||"#111111";if(isViper(c)&&!viperOK(z.id))c=fall;colors[z.id]=c;});
     if(LABELS[d.etiqueta])colors[11]=d.etiqueta;
+    try{const st=d.straps,okS=c=>ok.has(c)&&!isViper(c);if(st&&typeof st==="object"){STRAPS.on=true;if(okS(st.ribetes))STRAPS.rib=st.ribetes;if(okS(st.cuerpo))STRAPS.body=st.cuerpo;}else STRAPS.on=false;renderStraps();}catch(e){}
     if(IMG&&punoNoStamp()){IMG=null;imgPos=null;}
     try{presetOn=-1;renderPresets();}catch(e){}updStamp();draw();summary();try{setPalma(!!d.palmaExtra);}catch(e){}
     const n=$i("iaNote");n.textContent="";const b=document.createElement("b");b.textContent="🤖 Este es tu diseño";n.appendChild(b);
