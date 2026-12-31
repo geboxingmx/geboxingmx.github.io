@@ -1234,11 +1234,11 @@ body.sheet-on .buybar{transform:translateY(115%)}
         <textarea id="iaTxt" maxlength="500" placeholder="Ejemplo: quiero unos guantes rojos que se vean exóticos, con cruces en dorado metálico, de 14 onzas."></textarea>
         <div class="ia-ej" aria-label="Ideas para empezar"><button type="button" data-ej="Negros con dorado metálico, elegantes, de 16 onzas para sparring.">Negros con dorado</button><button type="button" data-ej="Rojos que se vean exóticos, con cruces en dorado metálico, de 14 onzas.">Rojos exóticos</button><button type="button" data-ej="Rosas con blanco perla, de velcro, de 12 onzas para entrenar.">Rosa con perla</button></div>
         <div class="ia-file"><button type="button" class="act" id="iaPick">📷 Subir una foto de mi idea (opcional)</button><img id="iaPrev" alt="Foto de tu idea" hidden><button type="button" class="act" id="iaDel" hidden>Quitar foto</button><input type="file" id="iaFile" accept="image/*" hidden></div>
-        <p class="ia-small">Si subes una foto, la convierto a lo que en GEboxing sí podemos fabricar: tomo sus colores y su estilo, no copio logos ni marcas. Tienes <b>1 propuesta</b>, así que escribe todo lo que quieras de una vez.</p>
+        <p class="ia-small">Si subes una foto, la convierto a lo que en GEboxing sí podemos fabricar: tomo sus colores y su estilo, no copio logos ni marcas. <b id="iaLeft">Tienes 2 oportunidades</b> para armar tu guante, así que escribe todo lo que quieras de una vez.</p>
         <p class="ia-msg" id="iaMsg" aria-live="polite"></p>
       </div>
       <div id="iaDone" hidden>
-        <p style="margin:0 0 8px"><b>Ya usaste tu propuesta.</b> Tu diseño sigue aquí: puedes verlo otra vez y cambiarle lo que quieras tocando cada parte del guante.</p>
+        <p style="margin:0 0 8px"><b>Ya usaste tus 2 oportunidades.</b> Tu último diseño sigue aquí: puedes verlo otra vez y cambiarle lo que quieras tocando cada parte del guante.</p>
         <p class="ia-small">¿Quieres algo diferente? Escríbenos por WhatsApp y te atendemos personalmente.</p>
       </div>
     </div>
@@ -1246,7 +1246,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 31 dic 2026 · 3:40 p. m.</p>
+<p class="ver" id="siteVer">Versión: 31 dic 2026 · 3:45 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -3592,6 +3592,7 @@ kRender();
 /* ===== Diseñador con inteligencia artificial: el cliente escribe (o sube una foto) y la IA devuelve UNA receta que este mismo diseñador dibuja ===== */
 (()=>{const IA=SITE.ia||{};if(!IA.url)return;const $i=id=>document.getElementById(id),KEY="geIA1";
   const getSaved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}};
+  const MAXN=2,KN="geIAn",usadas=()=>{try{const n=parseInt(localStorage.getItem(KN),10);return isNaN(n)?(localStorage.getItem(KEY)?1:0):n;}catch(e){return 0;}},quedan=()=>Math.max(0,MAXN-usadas());
   const iaColors=()=>[...PALETTE,...METALS2,...FLOATER,...CROC,...(fxLeft()?VIPER:[])];
   function catalogo(){const zl=m=>MODELS[m].zones.filter(z=>!z.label).map(z=>z.id+"="+z.name+(z.only?" (solo "+z.only.join(" o ")+")":"")).join("; ");
     const usos=Object.keys(TYPES).filter(k=>k!=="fantasma"||fxLeft());
@@ -3637,9 +3638,10 @@ kRender();
       const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const url=c.toDataURL("image/jpeg",.82);res({tipo:"image/jpeg",datos:url.split(",")[1],url});};
     im.onerror=()=>{URL.revokeObjectURL(u);rej();};im.src=u;});}
   const msg=(t,err)=>{const e=$i("iaMsg");e.textContent=t||"";e.classList.toggle("err",!!err);};
-  function estado(){const s=getSaved(),u=!!s;$i("iaForm").hidden=u;$i("iaDone").hidden=!u;$i("iaGo").hidden=u;$i("iaAgain").hidden=!u;const w=$i("iaWa");w.hidden=!u;
+  function estado(){const s=getSaved(),q=quedan(),u=q<=0;$i("iaForm").hidden=u;$i("iaDone").hidden=!u;$i("iaGo").hidden=u;$i("iaAgain").hidden=!s;const w=$i("iaWa");w.hidden=!u;
+    const k=$i("iaLeft");if(k)k.textContent=q===1?"Te queda 1 oportunidad":"Tienes "+q+" oportunidades";
     if(u)w.href="https://wa.me/52"+String(SITE.whatsapp).replace(/\D/g,"").slice(-10)+"?text="+encodeURIComponent("Hola, usé el diseñador con inteligencia artificial de la página y quiero ayuda con mi diseño.");}
-  function abrir(){estado();msg("");$i("iaModal").hidden=false;if(!getSaved())setTimeout(()=>{try{$i("iaTxt").focus();}catch(e){}},80);}
+  function abrir(){estado();msg("");$i("iaModal").hidden=false;if(quedan()>0)setTimeout(()=>{try{$i("iaTxt").focus();}catch(e){}},80);}
   const cerrar=()=>{$i("iaModal").hidden=true;};
   function irDisenador(){cerrar();if(location.hash!=="#disenador")location.hash="disenador";setTimeout(()=>{const n=$i("iaNote");if(n)n.scrollIntoView({block:"start",behavior:"smooth"});},450);}
   async function crear(){const t=$i("iaTxt").value.trim();if(t.length<8&&!img){msg("Escribe cómo quieres tus guantes: colores, onzas, estilo.",true);return;}
@@ -3647,7 +3649,7 @@ kRender();
     try{const r=await fetch(IA.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texto:t,catalogo:catalogo(),imagen:img?{tipo:img.tipo,datos:img.datos}:undefined})});
       const j=await r.json().catch(()=>null);
       if(!j||!j.ok||!j.diseno){msg((j&&j.error)||"No pude armar el diseño. Intenta de nuevo en un momento.",true);return;}
-      try{localStorage.setItem(KEY,JSON.stringify(j.diseno));}catch(e){}
+      try{localStorage.setItem(KN,String(usadas()+1));localStorage.setItem(KEY,JSON.stringify(j.diseno));}catch(e){}
       await aplicar(j.diseno);irDisenador();
     }catch(e){msg("No hay conexión con el diseñador. Revisa tu internet e intenta de nuevo.",true);}
     finally{go.disabled=false;go.textContent="Crear mi diseño";}}
