@@ -473,6 +473,9 @@ button.mcard{font:inherit;width:100%;text-align:left;cursor:pointer;color:inheri
 .care{max-width:62ch;display:grid;gap:6px;margin-top:8px}
 .care .sub-h{color:var(--accent)}
 .care-help{margin:0;font-size:.9rem;color:var(--muted)}
+.molde-mini{margin:6px 0 0;font-size:.62rem;line-height:1.3;color:var(--muted);opacity:.7;text-align:right}
+.molde-mini button{all:unset;cursor:pointer;text-decoration:underline;font:inherit;color:inherit}
+.molde-mini button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .molde-nota{margin:8px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted)}
 .w-molde{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--accent,#c8102e);background:var(--panel,#f6f5f2);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.5;text-align:left}
 .w-molde b{display:block;font-size:1.02rem;margin-bottom:4px}
@@ -828,6 +831,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
     <div class="oz-head"><h2 id="ozt">Peso del guante</h2><span class="oz-now"><b id="ozv">16</b> oz</span></div>
     <div class="oz-opts" id="ozopts" role="radiogroup" aria-labelledby="ozt"></div>
     <p class="stamp-help" id="ozNote" hidden>Los guantes de pelea profesional solo se hacen en 8 y 10 oz.</p>
+    <p class="molde-mini">Molde: <span id="moldeNow">compacto</span> · <button type="button" id="moldeBtn">cambiar</button></p>
   </section>
 
   <section class="oz" aria-labelledby="rlt">
@@ -1256,7 +1260,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 31 dic 2026 · 6:55 p. m.</p>
+<p class="ver" id="siteVer">Versión: 1 ene 2027 · 12:30 a. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1617,6 +1621,8 @@ function floaterNoise(w,h){if(FNC&&FNC.w===w&&FNC.h===h)return FNC.a;const a=new
   FNC={w,h,a};return a;}
 /* muñeca triple (solo agujeta): 3 franjas acolchadas */
 /* Palma extra soporte: más acolchado (relleno Delcron siliconizado), sobresale ~1.5 cm. +$100 */
+/* Molde: compacto (el de siempre) o regular (un poco más ancho a los costados). Opción discreta, sin costo. */
+let molde="compacto";
 let palmaX=false;const PALMA_EXTRA=100,PALMA_NAME="Palma extra soporte (relleno Delcron siliconizado)";
 /* Straps personalizados: $400 normales, $290 en la compra de guantes. Ribetes y cuerpo de color; felpa del velcro fija; sin nombre ni logo */
 const STRAPS={on:false,rib:"#c8102e",body:"#111111",lab:"dorada"},STRAPS_PRICE=290,STRAPS_NORMAL=400,ST_LABS={dorada:"Dorada",blanca:"Blanca",negra:"Negra"};
@@ -2498,7 +2504,7 @@ let PD=-1e9;document.addEventListener("pointerdown",()=>{PD=performance.now();},
 /* enlace del pedido: el mensaje de WhatsApp lleva un link que abre las 2 hojas tal cual */
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
-function orderLink(){const o={v:1,f:FOLIO,d:ORDER_DATE||Date.now(),t:gtype,m:model,o:oz,r:relleno,c:colors,px:palmaX?1:0,st:STRAPS.on?[STRAPS.rib,STRAPS.body,STRAPS.lab]:0,w:wristTriple?1:0,x:crossN,xc:crossCols,p:PAY,ob:($("#obs").value||"").trim()};
+function orderLink(){const o={v:1,f:FOLIO,d:ORDER_DATE||Date.now(),t:gtype,m:model,o:oz,r:relleno,c:colors,px:palmaX?1:0,ml:molde==="regular"?1:0,st:STRAPS.on?[STRAPS.rib,STRAPS.body,STRAPS.lab]:0,w:wristTriple?1:0,x:crossN,xc:crossCols,p:PAY,ob:($("#obs").value||"").trim()};
   if(IMG&&IMG.isText)o.s={s:txt.s,s2:txt.s2,f:txt.f,c:txt.c,caps:txt.caps,tall:txt.tall,ip:imgPos?{a:imgPos.a,x:Math.round(imgPos.x),y:Math.round(imgPos.y)}:null,sc:Math.round(imgScale*1000)/1000};
   if(LOGO)o.lg=LOGO.name||"logo";o.gb=GB.on?(GB.col==="cromo"?2:1):0;
   return location.origin+location.pathname+"#pedido="+b64e(JSON.stringify(o));}
@@ -2513,7 +2519,7 @@ async function openOrderFromLink(){const m=location.hash.match(/^#pedido=([A-Za-
   const wait=()=>new Promise(r=>{const k=()=>{if(zmap&&art&&SH&&(!o.x||TPL)&&Object.values(LABELS).every(l=>l.img&&l.img.complete))r();else setTimeout(k,150);};k();});
   await wait();
   FOLIO=o.f||FOLIO;ORDER_DATE=o.d||0;ORDER_LOGO=o.lg||"";if(o.gb!==undefined){GB.on=o.gb!==0;GB.col=o.gb===2?"cromo":"oro";}
-  if(o.t&&TYPES[o.t])setType(o.t);if(o.o){oz=o.o;renderOz();}if(o.r&&RELLENOS[o.r]){relleno=o.r;renderRellenos();}palmaX=!!o.px;renderPalma();STRAPS.on=Array.isArray(o.st);if(STRAPS.on){STRAPS.rib=o.st[0]||STRAPS.rib;STRAPS.body=o.st[1]||STRAPS.body;STRAPS.lab="dorada";}renderStraps();
+  if(o.t&&TYPES[o.t])setType(o.t);if(o.o){oz=o.o;renderOz();}if(o.r&&RELLENOS[o.r]){relleno=o.r;renderRellenos();}palmaX=!!o.px;renderPalma();molde=o.ml?"regular":"compacto";renderMolde();STRAPS.on=Array.isArray(o.st);if(STRAPS.on){STRAPS.rib=o.st[0]||STRAPS.rib;STRAPS.body=o.st[1]||STRAPS.body;STRAPS.lab="dorada";}renderStraps();
   Object.assign(colors,o.c||{});if(model==="velcro"&&o.c&&o.c[2]&&!o.c[12])colors[12]=o.c[2];wristTriple=!!o.w;crossN=o.x||0;if(Array.isArray(o.xc))crossCols=o.xc.slice();PAY=o.p||"";
   $("#obs").value=o.ob||"";IMG=null;imgPos=null;
   if(o.s){Object.assign(txt,{s:o.s.s||"",s2:o.s.s2||"",f:o.s.f||txt.f,c:o.s.c||txt.c,caps:o.s.caps!==false,tall:o.s.tall||txt.tall});try{await makeTextImg();}catch(e){}
@@ -2611,6 +2617,9 @@ const rellenoOk=k=>RELLENOS[k]&&RELLENOS[k].uses.includes(gtype);
 const palmaBtns=()=>`<button type="button" class="wf" data-palma="0" role="radio" aria-pressed="${!palmaX}" aria-checked="${!palmaX}">Palma normal</button><button type="button" class="wf" data-palma="1" role="radio" aria-pressed="${palmaX}" aria-checked="${palmaX}">Palma extra soporte <small>+${money(PALMA_EXTRA)}</small></button>`;
 const PALMA_TXT="Palma extra soporte: lleva relleno de Delcron siliconizado, con más acolchado de lo normal (sobresale aprox. 1.5 cm más). Da más soporte en la palma.";
 function renderPalma(){const b=document.getElementById("palmaOpts");if(b)b.innerHTML=palmaBtns();const n=document.getElementById("palmaNote");if(n)n.textContent=palmaX?"✅ "+PALMA_TXT:PALMA_TXT;}
+function renderMolde(){const n=document.getElementById("moldeNow");if(n)n.textContent=molde==="regular"?"regular (un poco más amplio a los costados)":"compacto";}
+function setMolde(v){molde=v==="regular"?"regular":"compacto";renderMolde();try{summary();snip();}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("#moldeBtn"))setMolde(molde==="regular"?"compacto":"regular");});
 function setPalma(v){palmaX=!!v;renderPalma();try{draw();renderPrice();summary();snip();}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-palma]");if(!b)return;setPalma(b.dataset.palma==="1");if(b.closest("#swatches"))try{fillSheet();}catch(_){}});
 setTimeout(renderPalma,0);
@@ -2786,7 +2795,7 @@ function waMessage(){const L=designLines().map(([a,b])=>`• ${a}: ${b}`).join("
   const [h1,h2]=halves(),intro=PAY==="msi"?`Hola, quiero que me generes un link de Mercado Pago a meses sin intereses por ${money(p.total)} MXN, ya que quiero este modelo.`:
     PAY==="mitad"?`Hola, quiero que fabriques este diseño personalizado. Pásame la cuenta para depositar el 50% (${money(h1)} MXN) para que inicies, y el resto (${money(h2)} MXN) te lo pago cuando termines.`:"Hola GEboxing, quiero hacer este pedido.";
   return `#PEDIDOGEBOXING${PROMO?" #CODIGO"+PROMO.code:""}\n${intro}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}Fecha del pedido: ${sdate(d.hoy)}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)} (${d.a} a ${d.b} días hábiles)\n\nDISEÑO\n${L}\n\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""} (envío gratis a todo México)`+(o?`\nObservaciones: ${o}`:"")+`\n\nForma de pago: ${PAY?PAY_NAME[PAY]:"por definir"}\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+tycMsg(TYC_AT)+(LOGO?"\n\n📎 Mi logo te lo envío por aquí.":"")+`\n\n📎 Te envío mis 2 hojas del pedido (diseño y costo).`;}
-function fichaTxt(){return `Onzas: ${oz} oz · Modelo: ${model==="velcro"?"Velcro":"Agujeta"}`+(model==="agujeta"?` · Muñeca: ${crossN?"Cruces":(wristTriple?"TRIPLE":"Sencilla")}`:"")+`\nRelleno: ${RELLENOS[relleno].name}`+(palmaX?`\nPalma: EXTRA SOPORTE (relleno Delcron siliconizado, +1.5 cm)`:"");}
+function fichaTxt(){return `Onzas: ${oz} oz · Modelo: ${model==="velcro"?"Velcro":"Agujeta"}`+(model==="agujeta"?` · Muñeca: ${crossN?"Cruces":(wristTriple?"TRIPLE":"Sencilla")}`:"")+`\nRelleno: ${RELLENOS[relleno].name}`+(palmaX?`\nPalma: EXTRA SOPORTE (relleno Delcron siliconizado, +1.5 cm)`:"")+(molde==="regular"?`\nMolde: REGULAR`:"");}
 /* Registro de aceptación de términos: fecha/hora, versión y huella del texto. Va en la hoja 2 y en el WhatsApp del cliente. */
 const TYC_VER="31 dic 2026";let TYC_AT=null,K_TYC_AT=null;
 function tycHash(){const t=(document.querySelector("#infoModal .modal-body")?.textContent||"").replace(/\s+/g," ").trim();let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,"0");}
@@ -2808,7 +2817,7 @@ function shareMessage(){const p=price(),d=delivery(),o=($("#obs")?.value||"").tr
   if(o)s+=`\nObservaciones: ${o.slice(0,240)}`;s=s.slice(0,1400);return s+tycMsg(TYC_AT);}
 function waLink(n){let d=String(n||"").replace(/\D/g,"");if(d.length===10)d="52"+d;return d?"https://wa.me/"+d+"?text="+encodeURIComponent(waMessage()):"";}
 function designLines(){
-  const L=[["Uso",TYPES[gtype]],["Modelo",M.name+(model==="velcro"?" premium":"")],["Peso",oz+" oz"],["Relleno",RELLENOS[relleno].name],["Palma",palmaX?"EXTRA SOPORTE (+1.5 cm)":"Normal"]];
+  const L=[["Uso",TYPES[gtype]],["Modelo",M.name+(model==="velcro"?" premium":"")],["Peso",oz+" oz"],["Relleno",RELLENOS[relleno].name],["Palma",palmaX?"EXTRA SOPORTE (+1.5 cm)":"Normal"]];if(molde==="regular")L.push(["Molde","REGULAR"]);
   mergedParts().forEach(p=>L.push([p[3]==="pulgar"?"Corte del pulgar":"Corte de la palma","UNA SOLA PIEZA (sin división)"]));
   if(STRAPS.on){L.push(["Straps","Sí, personalizados (sin nombre ni logo)"]);L.push(["Straps · ribetes",colorName(STRAPS.rib)]);L.push(["Straps · cuerpo",colorName(STRAPS.body)]);L.push(["Straps · etiqueta","Dorado metálico"]);}
   if(PROMO)L.push(["Código de descuento",PROMO.code+" (−"+money(PROMO.desc)+")"]);
@@ -2835,6 +2844,7 @@ function fichaTaller(x,X,Y,Wd,font,disp){
   box(X+w3*2,Y,w3,150,"MODELO",model==="velcro"?"VELCRO":"AGUJETA",false,60);Y+=150;
   box(X,Y,Wd,118,"RELLENO",RELLENOS[relleno].name.toUpperCase(),false,52);Y+=118;
   box(X,Y,Wd,118,"PALMA",palmaX?"EXTRA SOPORTE · DELCRON SILICONIZADO (+1.5 CM)":"NORMAL",palmaX,palmaX?44:52);Y+=118;
+  if(molde==="regular"){box(X,Y,Wd,118,"MOLDE","REGULAR (MÁS AMPLIO A LOS COSTADOS)",true,44);Y+=118;}
   if(STRAPS.on){box(X,Y,Wd,118,"STRAPS (SIN NOMBRE NI LOGO)",("RIBETES "+colorName(STRAPS.rib)+" · CUERPO "+colorName(STRAPS.body)+" · ETIQUETA DORADA").toUpperCase(),true,34);Y+=118;}
   {const t=EST_T?(EST_T==="Sin estampado"?"SIN ESTAMPADO":(EST_T.startsWith("Un solo")?"UN SOLO COLOR":"VARIOS COLORES")):"SIN ELEGIR",u=EST_T==="Sin estampado"?"—":(EST_U?EST_U.toUpperCase():"SIN ELEGIR"),w2=Wd/2;
    box(X,Y,w2,118,"TIPO DE ESTAMPADO",t,!EST_T,52);box(X+w2,Y,w2,118,"UBICACIÓN DEL ESTAMPADO",u,EST_T!=="Sin estampado"&&!EST_U,52);Y+=118;}
