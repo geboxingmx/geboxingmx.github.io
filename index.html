@@ -473,6 +473,10 @@ button.mcard{font:inherit;width:100%;text-align:left;cursor:pointer;color:inheri
 .care{max-width:62ch;display:grid;gap:6px;margin-top:8px}
 .care .sub-h{color:var(--accent)}
 .care-help{margin:0;font-size:.9rem;color:var(--muted)}
+.molde-nota{margin:8px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.w-molde{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--accent,#c8102e);background:var(--panel,#f6f5f2);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.5;text-align:left}
+.w-molde b{display:block;font-size:1.02rem;margin-bottom:4px}
+.tc-mini{font-size:.78rem;color:var(--muted);list-style:none;margin-left:-1.1em}
 .care-img{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .care-img img{display:block;width:100%;height:auto}
 .care-img:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
@@ -776,6 +780,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       <p class="w-eyebrow">Bienvenido a GEboxing</p>
       <h2 class="w-title">Tus guantes, hechos a mano en México, con tu diseño.</h2>
       <p class="w-lead">Elige colores, peso, etiqueta y tu nombre o logo. Lo ves al momento sobre el guante y te lo fabricamos en nuestro taller.</p>
+      <p class="w-molde"><b>Nuestra especialidad: el molde compacto.</b>Hecho para quienes están cansados de guantes demasiado grandes. Un GEboxing de 16 oz tiene el tamaño de un guante de 12 oz de marcas reconocidas en México y en el mundo. Si buscas un molde compacto, este es el lugar. ¿Prefieres un molde más amplio? Dínoslo y te hacemos tu par en nuestro molde regular.</p>
     </section>
     <p class="w-ship">Envío gratis a todo México</p>
   </div>
@@ -1064,7 +1069,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       <div class="gar-note">
         <p class="gar-t">🛡️ La garantía es en <b>costuras</b></p>
         <ul>
-          <li>Costuras: <b>3 meses</b>. Si una costura se abre, la reparamos.</li>
+          <li>Costuras: <b>garantía 100% aplicable durante los primeros 3 meses</b>. Si una costura se abre, la reparamos. Toda garantía está sujeta a revisión directa de GEboxing.</li>
           <li><b>La despintura del cuero NO tiene garantía.</b> Con el uso, el roce y el sudor el tinte se va gastando; es normal en los guantes de cuero.</li>
           <li><b>Tonos metálicos:</b> en cualquier zona del guante llegan a despintarse. Es normal en estos tonos y no tiene garantía.</li>
           <li><b>Nombre o logo estampado: es un extra decorativo, no es parte del guante.</b> Con el uso puede gastarse o desprenderse; eso no cambia la calidad del cuero, el relleno ni las costuras. Garantía del estampado: <b>1 semana</b>. Si se desprende te devolvemos los <b>$150</b> de ese estampado (o 25% de descuento en tu siguiente compra).</li>
@@ -1073,6 +1078,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <p class="care-help">Resumen en imagen. Tócala para verla en grande.</p>
       <button class="ph care-img" type="button" data-zoom="fotos/garantias-y-cuidado.jpg" data-cap="Política de garantías y cuidado de los guantes GEboxing" aria-label="Ver en grande: política de garantías y cuidado de los guantes"><img src="fotos/garantias-y-cuidado.jpg" alt="Resumen: garantía de costuras 3 meses; garantía de estampados 1 semana con reembolso de $150 MXN por estampado o 25% de descuento en la siguiente compra; no incluye rayones, desgaste por uso, golpes, humedad, calor ni almacenamiento incorrecto; cuero de primer grano; cuidados: limpiar el sudor con toalla de microfibra, vaselina solo para limpiar y secar en lugar fresco y ventilado." loading="lazy"></button>
+      <p class="molde-nota"><b>Molde compacto GEboxing.</b> Nuestro guante de 16 oz tiene el tamaño de un Cleto Reyes de 12 oz: pesa lo que dice, pero abulta menos en la mano. Si buscas un molde compacto, este es el lugar.</p>
     </section>
     <div class="about-txt policy" id="polTxt"></div>
     <section class="care">
@@ -1250,7 +1256,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
   </div>
 </div>
 
-<p class="ver" id="siteVer">Versión: 31 dic 2026 · 4:15 p. m.</p>
+<p class="ver" id="siteVer">Versión: 31 dic 2026 · 6:20 p. m.</p>
 <div class="buybar" id="buybar" hidden>
   <div class="buybar-in">
     <div class="bb-price"><small>Tu total</small><b id="bbTotal">$2,290</b><span class="bb-eta" id="bbEta"></span></div>
@@ -1322,7 +1328,7 @@ body.sheet-on .buybar{transform:translateY(115%)}
       </div>
       <div class="tc" style="--tc:#6b3fa0">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_garantia"><span class="tc-i" aria-hidden="true">🛡️</span><span class="tc-t"><b>Garantía</b><small>Costuras 3 meses · la despintura no tiene garantía</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
-        <div class="tc-b" id="tc_garantia" hidden><ul><li>Costuras: <b>3 meses</b>. Estampados: <b>1 semana</b>.</li><li><b>El estampado (nombre o logo) es un extra decorativo</b> y no es permanente: con el uso puede gastarse o desprenderse. Su garantía cubre solo el costo del estampado (<b>$150</b>), no el guante.</li><li>La garantía es en <b>costuras</b>. <b>La despintura del cuero no tiene garantía.</b></li><li><b>Tonos metálicos:</b> en cualquier zona llegan a despintarse; es normal y no tiene garantía.</li><li><b>No cubre</b> rayones, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
+        <div class="tc-b" id="tc_garantia" hidden><ul><li><b>Garantía de costuras: 100% aplicable durante los primeros 3 meses.</b> Estampados: <b>1 semana</b>.</li><li>Toda garantía está <b>sujeta a revisión directa de GEboxing</b>: te pedimos fotos a detalle y, si hace falta, revisamos el guante antes de resolver.</li><li><b>El estampado (nombre o logo) es un extra decorativo</b> y no es permanente: con el uso puede gastarse o desprenderse. Su garantía cubre solo el costo del estampado (<b>$150</b>), no el guante.</li><li>La garantía es en <b>costuras</b>. <b>La despintura del cuero no tiene garantía.</b></li><li><b>Tonos metálicos:</b> en cualquier zona llegan a despintarse; es normal y no tiene garantía.</li><li><b>No cubre</b> rayones, golpes, humedad, calor ni mal almacenamiento.</li><li>Consulta cómo cuidar tus guantes en <a href="#garantias">Garantías</a>.</li><li class="tc-mini" style="font-size:.78rem;line-height:1.4;margin-top:4px">Molde compacto: si sientes el guante demasiado compacto, avísanos y buscamos un acuerdo contigo.</li></ul><button type="button" class="tc-close">Cerrar recuadro</button></div>
       </div>
       <div class="tc" style="--tc:#a86f00">
         <button type="button" class="tc-h" aria-expanded="false" aria-controls="tc_metal"><span class="tc-i" aria-hidden="true">⚠️</span><span class="tc-t"><b>Puño metálico</b><small>Sin garantía por desgaste</small></span><span class="tc-arr" aria-hidden="true">＋</span></button>
@@ -1357,6 +1363,8 @@ Somos un taller de diseño especializado en equipo deportivo, todo en cuero genu
 
 Usamos cuero de grano entero, la capa más fuerte y resistente de la piel, que con el uso se amolda a tu mano.
 
+Nuestra especialidad es el molde compacto, hecho para quienes están cansados de guantes demasiado grandes. Un GEboxing de 16 oz tiene el tamaño de un guante de 12 oz de marcas reconocidas en México y en el mundo. Si buscas un molde más amplio, dínoslo y te hacemos tu par en nuestro molde regular.
+
 Somos un taller que busca innovar en cada par de guantes GEboxing.
 
 Por dentro, cada guante lleva rellenos y multicapas de la más alta calidad, elegidos según para qué lo vas a usar: sparring, entrenamiento o pelea. Combinamos tecnologías nuevas de diseño y corte con mano de obra de primera, de esa que solo dan los años de oficio.
@@ -1369,7 +1377,8 @@ El resultado son guantes firmes desde el primer golpe, que protegen tu mano y qu
   politica:`1. Garantía de costuras
 
 • Cubre únicamente el desprendimiento de costuras en los guantes.
-• Duración: 3 meses.
+• Duración: 3 meses. Durante ese tiempo la garantía de costuras es 100% aplicable.
+• Toda garantía está sujeta a revisión directa de GEboxing.
 • Nuestra garantía en costuras es hasta 3 veces superior a la de marcas reconocidas como Cleto Reyes, Rival, entre otras.
 
 2. Garantía de estampados
@@ -2778,7 +2787,7 @@ function waMessage(){const L=designLines().map(([a,b])=>`• ${a}: ${b}`).join("
   return `#PEDIDOGEBOXING${PROMO?" #CODIGO"+PROMO.code:""}\n${intro}\n\nCliente: ${CLI||"(sin nombre)"}\nFolio: ${FOLIO}\n${estTxt()?estTxt()+"\n":""}Fecha del pedido: ${sdate(d.hoy)}\nEntrega estimada: ${sdate(d.from)} al ${sdate(d.to)} (${d.a} a ${d.b} días hábiles)\n\nDISEÑO\n${L}\n\nTotal: ${money(p.total)} MXN${p.cap?` (🎉 descuento de ${money(p.cap)} incluido)`:""} (envío gratis a todo México)`+(o?`\nObservaciones: ${o}`:"")+`\n\nForma de pago: ${PAY?PAY_NAME[PAY]:"por definir"}\n\n${shipText()}`+(IMG&&IMG.isText&&txt.dual?`\nNombres: guante izquierdo ${sideLines("L").join(" ")}, guante derecho ${sideLines("R").join(" ")}.`:"")+`\nCuando pague, te envío mi comprobante por aquí y espero la confirmación del taller GEboxing.`+tycMsg(TYC_AT)+(LOGO?"\n\n📎 Mi logo te lo envío por aquí.":"")+`\n\n📎 Te envío mis 2 hojas del pedido (diseño y costo).`;}
 function fichaTxt(){return `Onzas: ${oz} oz · Modelo: ${model==="velcro"?"Velcro":"Agujeta"}`+(model==="agujeta"?` · Muñeca: ${crossN?"Cruces":(wristTriple?"TRIPLE":"Sencilla")}`:"")+`\nRelleno: ${RELLENOS[relleno].name}`+(palmaX?`\nPalma: EXTRA SOPORTE (relleno Delcron siliconizado, +1.5 cm)`:"");}
 /* Registro de aceptación de términos: fecha/hora, versión y huella del texto. Va en la hoja 2 y en el WhatsApp del cliente. */
-const TYC_VER="27 dic 2026";let TYC_AT=null,K_TYC_AT=null;
+const TYC_VER="31 dic 2026";let TYC_AT=null,K_TYC_AT=null;
 function tycHash(){const t=(document.querySelector("#infoModal .modal-body")?.textContent||"").replace(/\s+/g," ").trim();let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,"0");}
 function tycWhen(d){d=d||new Date();try{return d.toLocaleString("es-MX",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Mexico_City"})+" (hora del centro de México)";}catch(e){return d.toLocaleString("es-MX");}}
 const TYC_EST="El nombre o logo es un estampado extra y decorativo: con el uso puede gastarse o desprenderse. Su garantía es de 1 semana y cubre solo el costo del estampado ($150), no el guante.";
